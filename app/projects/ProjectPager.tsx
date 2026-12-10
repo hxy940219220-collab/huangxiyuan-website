@@ -2,10 +2,10 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 export type ProjectSlug =
+  | "starbot"
   | "tango"
   | "postpilot"
   | "hr-studio"
-  | "framepop"
   | "quicknote"
   | "eureka";
 
@@ -15,10 +15,10 @@ const SHOWCASE_ORDER: Array<{
   title: string;
   subtitle: string;
 }> = [
-  { slug: "tango", index: "01", title: "Tango", subtitle: "跨境电商 AI 工作台" },
-  { slug: "postpilot", index: "02", title: "PostPilot", subtitle: "AI 内容策划与多端发布工作台" },
-  { slug: "hr-studio", index: "03", title: "HR 搭档", subtitle: "AI 人事工作台" },
-  { slug: "framepop", index: "04", title: "Framepop", subtitle: "灵感设计 AI 工作台" },
+  { slug: "starbot", index: "01", title: "StarBot", subtitle: "多 Agent 编排工作台" },
+  { slug: "tango", index: "02", title: "Tango", subtitle: "跨境电商 AI 工作台" },
+  { slug: "postpilot", index: "03", title: "PostPilot", subtitle: "AI 内容策划与多端发布工作台" },
+  { slug: "hr-studio", index: "04", title: "HR 搭档", subtitle: "AI 人事工作台" },
   { slug: "quicknote", index: "05", title: "QuickNote", subtitle: "macOS AI 便签" },
   { slug: "eureka", index: "06", title: "尤里卡", subtitle: "IP 内容创作工作台" },
 ];

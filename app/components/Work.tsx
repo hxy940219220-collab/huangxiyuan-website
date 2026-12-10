@@ -53,6 +53,26 @@ const CATEGORIES: Array<{ id: ProjectCategory; label: string }> = [
 const PROJECTS: ProjectItem[] = [
   {
     index: "01",
+    id: "project-starbot",
+    category: "workbench",
+    title: "StarBot · 多 Agent 编排工作台",
+    image: "/projects/starbot/workspace-card.webp",
+    imageAlt: "StarBot 工作台中的助手列表、任务执行记录与模型设置",
+    imageFit: "contain",
+    cardHref: "/projects/starbot",
+    primaryTag: "Multi-Agent 编排",
+    primaryTagClass: "border-neon-cyan/45 bg-neon-cyan/[0.08] text-neon-cyan",
+    hoverBorderClass: "hover:border-neon-cyan/45",
+    tags: ["@ 指派", "跨模型协作", "群记忆"],
+    summary:
+      "每个 Bot 独立配置角色和模型。在项目群中 @ 指派任务，负责人可拆分工作、收回结果。团队可以随时暂停或改派。",
+    actions: [
+      { label: "查看功能与截图", href: "/projects/starbot", variant: "primary", icon: "arrow" },
+      { label: "GitHub", href: "https://github.com/hxy940219220-collab/StarBot", external: true, variant: "secondary", icon: "github" },
+    ],
+  },
+  {
+    index: "02",
     id: "project-tango",
     category: "workbench",
     title: "Tango · 跨境电商 AI 工作台",
@@ -71,7 +91,7 @@ const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    index: "02",
+    index: "03",
     id: "project-postpilot",
     category: "workbench",
     title: "PostPilot · AI 内容策划与多端发布工作台",
@@ -90,7 +110,7 @@ const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    index: "03",
+    index: "04",
     id: "project-hr-studio",
     category: "workbench",
     title: "HR 搭档 · AI 人事工作台",
@@ -107,26 +127,6 @@ const PROJECTS: ProjectItem[] = [
       "以绑定业务上下文的 AI 对话与技能广场为入口，配合 4 位 AI 同事自动完成翻库匹配、面试排期、催评与核薪核对，并打通企业人才库与交互式组织地图。",
     actions: [
       { label: "查看产品演示", href: "/projects/hr-studio", variant: "primary", icon: "arrow" },
-    ],
-  },
-  {
-    index: "04",
-    id: "project-framepop",
-    category: "workbench",
-    title: "Framepop · 灵感设计 AI 工作台",
-    image: "/projects/framepop/video-models.webp",
-    imageAlt: "Framepop 水母画布，视频菜单列出 Kling 4.0、MiniMax H3 Max、Seedance 2.5 和 Vidu Q4 Preview",
-    imageFit: "contain",
-    imageBg: "bg-[#efeff3]",
-    cardHref: "/projects/framepop",
-    primaryTag: "AI 创作画布",
-    primaryTagClass: "border-neon-cyan/45 bg-neon-cyan/[0.08] text-neon-cyan",
-    hoverBorderClass: "hover:border-neon-cyan/45",
-    tags: ["图像与视频", "多模型接入"],
-    summary:
-      "在同一张节点画布上串联创意简报、分镜脚本与多种视频生成模型，一站产出画面、短片与配音。",
-    actions: [
-      { label: "查看产品演示", href: "/projects/framepop", variant: "primary", icon: "arrow" },
     ],
   },
   {

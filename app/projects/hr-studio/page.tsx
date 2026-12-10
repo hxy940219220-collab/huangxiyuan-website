@@ -247,7 +247,7 @@ export default function HRStudioPage() {
           </div>
         </header>
         <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="hr-title">
-          <p className={styles.kicker}>03 · AI 人事工作台</p>
+          <p className={styles.kicker}>04 · AI 人事工作台</p>
           <h1 id="hr-title" className={styles.longTitle}>{title}</h1>
           <p className={styles.lead}>{description}</p>
           <figure className={gallery.overview}>

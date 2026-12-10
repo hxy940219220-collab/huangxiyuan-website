@@ -53,7 +53,7 @@ const notes = [
       },
     ],
     project: {
-      badge: "实证项目 · 01",
+      badge: "实证项目 · 02",
       label: "Tango · 跨境电商多专家协作工作台",
       desc: "查看竞品顾问、Listing 文案与视觉设计如何在同一会话中接力交付",
       href: "/projects/tango",
@@ -73,7 +73,7 @@ const notes = [
       { label: "MCP 架构说明", href: "https://modelcontextprotocol.io/docs/learn/architecture" },
     ],
     project: {
-      badge: "实证项目 · 02",
+      badge: "实证项目 · 03",
       label: "PostPilot · 本机多引擎与 13+ 平台排期分发链路",
       desc: "查看多模型思考强度路由、排版草稿箱与跨平台排期如何串成统一工作台",
       href: "/projects/postpilot",

@@ -29,10 +29,10 @@ const NAV_ITEMS: NavItem[] = [
     href: "#work",
     sectionId: "work",
     subs: [
+      { label: "StarBot · 多 Agent 编排工作台", href: "#project-starbot" },
       { label: "Tango · 跨境电商 AI 工作台", href: "#project-tango" },
       { label: "PostPilot · AI 内容策划与多端发布工作台", href: "#project-postpilot" },
       { label: "HR 搭档 · AI 人事工作台", href: "#project-hr-studio" },
-      { label: "Framepop · 灵感设计 AI 工作台", href: "#project-framepop" },
       { label: "QuickNote · AI 便签", href: "#project-quicknote" },
       { label: "尤里卡 · IP 内容创作", href: "#project-eureka" },
       { label: "Call Home · 互动装置", href: "#project-call-home" },

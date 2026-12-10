@@ -183,7 +183,7 @@ export default function PostPilotProjectPage() {
         </header>
 
         <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="postpilot-title">
-          <p className={styles.kicker}>02 · AI 内容策划、视觉创作与多端排期工作台</p>
+          <p className={styles.kicker}>03 · AI 内容策划、视觉创作与多端排期工作台</p>
           <h1 id="postpilot-title">PostPilot</h1>
           <p className={styles.lead}>
             把 AI 多平台策划与五格式导出、7 平台仿真手机排版工坊、商业生图 / 无限画布 / 6 维自定义改图、排期日历与专用排版草稿箱，以及 5 大本机多模型引擎和 14 项商业技能整合进同一个本地优先工作台。

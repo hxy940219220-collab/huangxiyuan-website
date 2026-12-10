@@ -96,7 +96,7 @@ export default function TangoProjectPage() {
         </header>
 
         <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="tango-title">
-          <p className={styles.kicker}>01 · 跨境电商 AI 工作台</p>
+          <p className={styles.kicker}>02 · 跨境电商 AI 工作台</p>
           <h1 id="tango-title">Tango</h1>
           <p className={styles.lead}>让竞品研究、商品页和内容制作在同一条任务里接力。</p>
           <a href="#demo" className={`cursor-target ${styles.demoLink}`}>查看功能截图 ↓</a>

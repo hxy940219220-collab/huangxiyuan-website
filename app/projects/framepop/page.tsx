@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "../showcase.module.css";
 import { LightboxProvider, LightboxTrigger, type LightboxItem } from "../LightboxGallery";
-import { ProjectPager } from "../ProjectPager";
 
 const title = "Framepop · 灵感设计 AI 工作台";
 const description = "从一句创作简报开始，在同一张画布上排分镜、看视频、切换模型。文案、素材和生成结果随项目保存在本机。";
@@ -73,11 +72,11 @@ export default function FramepopPage() {
         <header className={styles.header}>
           <div className={styles.wrap}>
             <Link href="/" className={`cursor-target ${styles.wordmark}`}>HXY / EVAN</Link>
-            <Link href="/#project-framepop" className={`cursor-target ${styles.back}`}>← 返回项目栏</Link>
+            <Link href="/#work" className={`cursor-target ${styles.back}`}>← 返回项目栏</Link>
           </div>
         </header>
         <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="framepop-title">
-          <p className={styles.kicker}>04 · AI 创作画布</p>
+          <p className={styles.kicker}>AI 创作画布</p>
           <h1 id="framepop-title" className={styles.longTitle}>{title}</h1>
           <p className={styles.lead}>{description}</p>
           <figure>
@@ -121,7 +120,6 @@ export default function FramepopPage() {
           ))}
         </section>
 
-        <ProjectPager currentSlug="framepop" />
 
         <footer className={`${styles.wrap} ${styles.footer}`}>
           <p>macOS 桌面应用 · 单文件 HTML</p>
