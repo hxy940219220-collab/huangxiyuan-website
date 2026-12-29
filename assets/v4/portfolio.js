@@ -14,9 +14,9 @@
   // Share the same play control as the main films. Flipping between slides only changes stills.
   const card = document.querySelector('.film-teaser');
   const slides = [
+    ['battle-film','最甜的一战','00:20','assets/v5/mini-02.webp'],
     ['cat-film','猫咪独舞','00:12','assets/v4/thumb-05.webp'],
     ['rain-film','雨中对决','00:30','assets/v3/rain-teaser.jpg'],
-    ['battle-film','最甜的一战','00:20','assets/v5/mini-02.webp'],
     ['tvc-film','葡萄汽水','00:15','assets/v2/teaser.jpg']
   ];
   let current = 0;

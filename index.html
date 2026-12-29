@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1b1420">
-  <meta name="description" content="黄锡源的 AIGC 编导作品集，收录动画《猫咪独舞》《雨中对决》《最甜的一战》、SOLI 防晒乳主视觉、秋装面料双页、夏日果市三联画、葡萄汽水 TVC 与三条电商 UGC。">
+  <meta name="description" content="黄锡源的 AIGC 编导作品集，收录动画《最甜的一战》《猫咪独舞》《雨中对决》、SOLI 防晒乳主视觉、秋装面料双页、夏日果市三联画、葡萄汽水 TVC 与三条电商 UGC。">
   <title>黄锡源 // AIGC Director</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2324192c'/%3E%3Cpath d='M20 17h8v12h8V17h8v30h-8V35h-8v12h-8z' fill='%23fbdbaf'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/v2/portrait.webp" type="image/webp" fetchpriority="high">
@@ -578,7 +578,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .index-gallery strong { font-size:13px; font-weight:500; display:block; margin-top:10px; }
     .index-gallery small { color:var(--muted); font:11px ui-monospace,monospace; padding-right:9px; }
     .work [data-category] { scroll-margin-top:98px; }
-    .work .film--rain, .work .film--battle { margin-top:clamp(62px,7vw,104px); padding-top:clamp(36px,4.8vw,80px); border-top:1px solid var(--line); }
+    .work [data-category="animation"] + [data-category="animation"] { margin-top:clamp(62px,7vw,104px); padding-top:clamp(36px,4.8vw,80px); border-top:1px solid var(--line); }
     .film--storyboard { grid-template-columns:minmax(0,1fr) minmax(245px,.4fr); }
     .storyboard-screen { min-width:0; }
     .film--storyboard .film-play { justify-content:flex-end; align-items:flex-start; padding:clamp(18px,3vw,42px); }
@@ -711,14 +711,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <article class="film-teaser fade-up-reveal" aria-label="精选短片" aria-roledescription="轮播">
           <div class="teaser-image">
-            <img class="teaser-thumb" src="assets/v4/thumb-05.webp" width="280" height="158" alt="" draggable="false">
-            <span class="teaser-time">00:12</span>
+            <img class="teaser-thumb" src="assets/v5/mini-02.webp" width="280" height="158" alt="" draggable="false">
+            <span class="teaser-time">00:20</span>
           </div>
           <div class="teaser-info">
             <div class="teaser-top heading-font">FEATURED <span class="teaser-num">01 / 04</span></div>
-            <h2 aria-live="polite" aria-atomic="true">猫咪独舞</h2>
+            <h2 aria-live="polite" aria-atomic="true">最甜的一战</h2>
             <div class="teaser-actions">
-              <a class="pill-btn" href="#cat-film" data-play="cat-film"><svg aria-hidden="true"><use href="#i-play"/></svg>播放作品</a>
+              <a class="pill-btn" href="#battle-film" data-play="battle-film"><svg aria-hidden="true"><use href="#i-play"/></svg>播放作品</a>
               <div class="teaser-arrows" hidden>
                 <button type="button" class="teaser-prev" aria-label="上一部推荐"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
                 <button type="button" class="teaser-next" aria-label="下一部推荐"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
@@ -769,53 +769,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
       </div>
 
-      <article id="cat-solo" data-index-poster="assets/v4/thumb-05.webp" class="film film--featured film--storyboard" data-category="animation" aria-labelledby="cat-title">
-        <div class="storyboard-screen">
-          <figure class="film-media media-reveal">
-            <video id="cat-film" playsinline preload="none" width="1280" height="720" aria-label="猫咪独舞，原声动画短片，12 秒" data-src="assets/v4/cat-solo.mp4"></video>
-            <a class="film-play" data-play="cat-film" href="assets/v4/cat-solo.mp4" aria-label="播放猫咪独舞">
-              <img loading="lazy" decoding="async" src="assets/v4/solo-01.webp" width="1024" height="576" alt="草地上，戴着蓝帽子的长毛猫朝镜头抬起前爪">
-              <span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span>
-            </a>
-            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v4/cat-solo.mp4" download="猫咪独舞.mp4">下载视频</a></div>
-          </figure>
-          <div class="frames" hidden>
-            <div class="frame-head"><span>分镜预览</span><span class="frame-caption" aria-live="polite">01　抬爪起拍</span></div>
-            <div class="shot-strip" role="group" aria-label="预览五个镜头，播放时可跳转">
-              <button type="button" data-time="0" data-title="抬爪起拍" data-frame="assets/v4/solo-01.webp" aria-label="第 1 个镜头，抬爪起拍" aria-pressed="true"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-01.webp" alt=""><span>00:00</span></button>
-              <button type="button" data-time="3.47" data-title="贴近镜头" data-frame="assets/v4/solo-02.webp" aria-label="第 2 个镜头，贴近镜头" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-02.webp" alt=""><span>00:03</span></button>
-              <button type="button" data-time="5.28" data-title="侧身踏步" data-frame="assets/v4/solo-03.webp" aria-label="第 3 个镜头，侧身踏步" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-03.webp" alt=""><span>00:05</span></button>
-              <button type="button" data-time="8.37" data-title="腾空转身" data-frame="assets/v4/solo-04.webp" aria-label="第 4 个镜头，腾空转身" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-04.webp" alt=""><span>00:08</span></button>
-              <button type="button" data-time="11.5" data-title="收尾亮相" data-frame="assets/v4/solo-05.webp" aria-label="第 5 个镜头，收尾亮相" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-05.webp" alt=""><span>00:11</span></button>
-            </div>
-          </div>
-        </div>
-        <div class="film-body fade-up-reveal">
-          <span class="film-index heading-font">01 / ANIMATION</span>
-          <h3 class="film-title heading-font" id="cat-title">CAT SOLO</h3>
-          <p class="film-subtitle">猫咪独舞</p>
-          <p class="film-description">一顶小蓝帽，一块草地，十二秒的独舞。猫爪贴上镜头，画面拉远，尾巴也跟着节拍摇摆起来。</p>
-          <div class="film-spec"><span>00:12</span><span>720P</span><span class="sound-label"><i aria-hidden="true"></i>原声</span><a class="original" href="assets/v4/cat-solo.mp4" download="猫咪独舞.mp4">下载短片 ↓</a></div>
-          <details class="film-notes"><summary>影像笔记</summary><p>前几个节拍用近景放大肉垫扑向镜头的瞬间。等舞步展开，镜头退到全身，留出腾空、转身和落地的空间。</p></details>
-        </div>
-      </article>
-
-      <article class="film film--featured film--rain" data-category="animation" aria-labelledby="rain-title">
-        <figure class="film-media media-reveal">
-          <video id="rain-film" playsinline preload="none" width="848" height="480" aria-label="雨中对决，动画短片，30 秒" data-src="assets/v3/rain.mp4"></video>
-          <a class="film-play" data-play="rain-film" href="assets/v3/rain.mp4" aria-label="播放雨中对决"><img loading="lazy" decoding="async" src="assets/v3/rain-poster.jpg" width="848" height="480" alt="红衣人在冷雨中挥拳击中面具"><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-          <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v3/rain.mp4" download="雨中对决.mp4">下载视频</a></div>
-        </figure>
-        <div class="film-body fade-up-reveal">
-          <span class="film-index heading-font">02 / ANIMATION</span>
-          <h3 class="film-title heading-font" id="rain-title">RED <br>RAIN</h3>
-          <p class="film-subtitle">雨中对决</p>
-          <p class="film-description">暴雨淹没了脚步声。红衣人从积水中抬起头，穿过一重重鸟居，迎向戴着面具的对手。</p>
-          <div class="film-spec"><span>00:30</span><span>动作短片</span><a class="original" download="雨中对决.mp4" href="assets/v3/rain.mp4">下载短片 ↓</a></div>
-          <details class="film-notes"><summary>影像笔记</summary><p>青灰色的雨幕里，一抹红标出人物的位置。远景拉开两人的距离，近景切到眼神和拳头，最后一击停在面具碎裂的瞬间。</p></details>
-        </div>
-      </article>
-
       <article id="sweetest-battle" class="film film--featured film--storyboard film--battle" data-category="animation" data-index-poster="assets/v5/mini-02.webp" aria-labelledby="battle-title">
         <div class="storyboard-screen">
           <figure class="film-media media-reveal">
@@ -838,12 +791,59 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
         </div>
         <div class="film-body fade-up-reveal">
-          <span class="film-index heading-font">03 / ANIMATION</span>
+          <span class="film-index heading-font">01 / ANIMATION</span>
           <h3 class="film-title heading-font" id="battle-title">THE SWEETEST<br> BATTLE</h3>
           <p class="film-subtitle">最甜的一战</p>
           <p class="film-description">“再甜一点。”石巨人的拳头还悬在半空，手里的战锤却变成了棉花糖。她伸手戳了戳，抬头看向镜头。</p>
           <div class="film-spec"><span>00:20</span><span>复刻练习</span><span>中文字幕</span><a class="original" href="assets/v5/sweetest-battle-zh.mp4" download="最甜的一战-中文字幕.mp4">下载短片 ↓</a></div>
           <details class="film-notes"><summary>影像笔记</summary><p>先让画外音说完，再让画面跟着变。锤头凹下去的半秒，留给她那句“你认真的？”最后才把镜头拉远，揭开这场战斗的秘密。</p><p>画面用即梦 HappyWan 复刻，重新剪辑并加上中文字幕。参考素材和原声来自 ivy 的 <a href="https://app.pixverse.ai/feed/440718197625068" target="_blank" rel="noopener noreferrer">《The Sweetest Battle》</a>。</p></details>
+        </div>
+      </article>
+
+      <article id="cat-solo" data-index-poster="assets/v4/thumb-05.webp" class="film film--featured film--storyboard" data-category="animation" aria-labelledby="cat-title">
+        <div class="storyboard-screen">
+          <figure class="film-media media-reveal">
+            <video id="cat-film" playsinline preload="none" width="1280" height="720" aria-label="猫咪独舞，原声动画短片，12 秒" data-src="assets/v4/cat-solo.mp4"></video>
+            <a class="film-play" data-play="cat-film" href="assets/v4/cat-solo.mp4" aria-label="播放猫咪独舞">
+              <img loading="lazy" decoding="async" src="assets/v4/solo-01.webp" width="1024" height="576" alt="草地上，戴着蓝帽子的长毛猫朝镜头抬起前爪">
+              <span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span>
+            </a>
+            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v4/cat-solo.mp4" download="猫咪独舞.mp4">下载视频</a></div>
+          </figure>
+          <div class="frames" hidden>
+            <div class="frame-head"><span>分镜预览</span><span class="frame-caption" aria-live="polite">01　抬爪起拍</span></div>
+            <div class="shot-strip" role="group" aria-label="预览五个镜头，播放时可跳转">
+              <button type="button" data-time="0" data-title="抬爪起拍" data-frame="assets/v4/solo-01.webp" aria-label="第 1 个镜头，抬爪起拍" aria-pressed="true"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-01.webp" alt=""><span>00:00</span></button>
+              <button type="button" data-time="3.47" data-title="贴近镜头" data-frame="assets/v4/solo-02.webp" aria-label="第 2 个镜头，贴近镜头" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-02.webp" alt=""><span>00:03</span></button>
+              <button type="button" data-time="5.28" data-title="侧身踏步" data-frame="assets/v4/solo-03.webp" aria-label="第 3 个镜头，侧身踏步" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-03.webp" alt=""><span>00:05</span></button>
+              <button type="button" data-time="8.37" data-title="腾空转身" data-frame="assets/v4/solo-04.webp" aria-label="第 4 个镜头，腾空转身" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-04.webp" alt=""><span>00:08</span></button>
+              <button type="button" data-time="11.5" data-title="收尾亮相" data-frame="assets/v4/solo-05.webp" aria-label="第 5 个镜头，收尾亮相" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-05.webp" alt=""><span>00:11</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="film-body fade-up-reveal">
+          <span class="film-index heading-font">02 / ANIMATION</span>
+          <h3 class="film-title heading-font" id="cat-title">CAT SOLO</h3>
+          <p class="film-subtitle">猫咪独舞</p>
+          <p class="film-description">一顶小蓝帽，一块草地，十二秒的独舞。猫爪贴上镜头，画面拉远，尾巴也跟着节拍摇摆起来。</p>
+          <div class="film-spec"><span>00:12</span><span>720P</span><span class="sound-label"><i aria-hidden="true"></i>原声</span><a class="original" href="assets/v4/cat-solo.mp4" download="猫咪独舞.mp4">下载短片 ↓</a></div>
+          <details class="film-notes"><summary>影像笔记</summary><p>前几个节拍用近景放大肉垫扑向镜头的瞬间。等舞步展开，镜头退到全身，留出腾空、转身和落地的空间。</p></details>
+        </div>
+      </article>
+
+      <article class="film film--featured film--rain" data-category="animation" aria-labelledby="rain-title">
+        <figure class="film-media media-reveal">
+          <video id="rain-film" playsinline preload="none" width="848" height="480" aria-label="雨中对决，动画短片，30 秒" data-src="assets/v3/rain.mp4"></video>
+          <a class="film-play" data-play="rain-film" href="assets/v3/rain.mp4" aria-label="播放雨中对决"><img loading="lazy" decoding="async" src="assets/v3/rain-poster.jpg" width="848" height="480" alt="红衣人在冷雨中挥拳击中面具"><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
+          <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v3/rain.mp4" download="雨中对决.mp4">下载视频</a></div>
+        </figure>
+        <div class="film-body fade-up-reveal">
+          <span class="film-index heading-font">03 / ANIMATION</span>
+          <h3 class="film-title heading-font" id="rain-title">RED <br>RAIN</h3>
+          <p class="film-subtitle">雨中对决</p>
+          <p class="film-description">暴雨淹没了脚步声。红衣人从积水中抬起头，穿过一重重鸟居，迎向戴着面具的对手。</p>
+          <div class="film-spec"><span>00:30</span><span>动作短片</span><a class="original" download="雨中对决.mp4" href="assets/v3/rain.mp4">下载短片 ↓</a></div>
+          <details class="film-notes"><summary>影像笔记</summary><p>青灰色的雨幕里，一抹红标出人物的位置。远景拉开两人的距离，近景切到眼神和拳头，最后一击停在面具碎裂的瞬间。</p></details>
         </div>
       </article>
 
@@ -1307,6 +1307,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     })();
   </script>
-  <script src="assets/v4/portfolio.js?v=5" defer></script>
+  <script src="assets/v4/portfolio.js?v=6" defer></script>
 </body>
 </html>
