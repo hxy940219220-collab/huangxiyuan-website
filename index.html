@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1b1420">
-  <meta name="description" content="黄锡源的 AIGC 编导作品集，收录动画短片《雨中对决》、平面作品《苔绿与莓紫》和《夏日果市》、葡萄汽水 TVC 与三条电商 UGC。">
+  <meta name="description" content="黄锡源的 AIGC 编导作品集，收录动画《猫咪独舞》《雨中对决》、SOLI 防晒乳主视觉、秋装面料双页、夏日果市三联画、葡萄汽水 TVC 与三条电商 UGC。">
   <title>黄锡源 // AIGC Director</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2324192c'/%3E%3Cpath d='M20 17h8v12h8V17h8v30h-8V35h-8v12h-8z' fill='%23fbdbaf'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/v2/portrait.webp" type="image/webp" fetchpriority="high">
@@ -520,6 +520,151 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .film--rain .film-play[aria-busy="true"] .play-label { display:block; }
       .film--rain .film-title br { display:none; }
     }
+    /* The cover doubles as a manual, swipeable short-film selector. */
+    .film-teaser {
+      width: min(390px, 100%); grid-template-columns: 35% minmax(0,1fr); gap: 16px; position: relative;
+      background: linear-gradient(115deg, #2a172ab8, #110d1ae6); border-color: #ffdfbc4d;
+      box-shadow: 0 15px 54px #12081745, inset 0 1px 0 #fff1; touch-action: pan-y pinch-zoom;
+    }
+    .teaser-image { position:relative; overflow:hidden; border-radius:10px; min-height:108px; background:var(--ink); }
+    .teaser-image .teaser-thumb { position:absolute; inset:0; min-height:0; user-select:none; }
+    .teaser-time, .shot-strip span { position:absolute; font: 500 10px/1.3 ui-monospace,monospace; font-variant-numeric: tabular-nums; color:#fff6e4; background:#15101dc2; padding:3px 6px; border-radius:5px; right:6px; bottom:6px; }
+    .teaser-info { display:flex; flex-direction:column; justify-content:space-between; gap:8px; min-width:0; padding:3px 1px 1px 0; }
+    .teaser-top, .teaser-actions, .teaser-arrows, .frame-head, .work-stats { display:flex; align-items:center; justify-content:space-between; }
+    .teaser-top { font-size:10px; letter-spacing:.12em; color:var(--muted); }
+    .teaser-num { color:var(--cream); font-size:10px; letter-spacing:.06em; }
+    .teaser-info h2 { font-size:20px; line-height:1.35; letter-spacing:.04em; font-weight:500; }
+    .teaser-arrows { gap:3px; }
+    .teaser-arrows button, .open-index, .index-close, .detail-picks button {
+      display:inline-flex; align-items:center; justify-content:center; padding:0; background:transparent;
+      border:1px solid #f3deb442; border-radius:60px; transition:background .25s,color .25s,border-color .25s;
+    }
+    .teaser-arrows button { width:37px; height:37px; }
+    .teaser-arrows svg { width:16px; height:16px; }
+    .teaser-prev svg { transform:rotate(180deg); }
+    .teaser-arrows button:hover, .open-index:hover, .index-close:hover, .detail-picks button:hover { background:#fff2; border-color:var(--cream); }
+    .pill-btn { min-height:38px; padding:8px 15px; font-size:12px; background:var(--cream); color:var(--ink); }
+    .pill-btn svg { width:14px; height:14px; fill:currentColor; }
+    .pill-btn:hover { background:#fff0d6; }
+    .film-teaser::after {
+      content:""; position:absolute; inset:-1px; padding:1px; border-radius:inherit; pointer-events:none;
+      background:linear-gradient(115deg,transparent 37%,#ff885d 45%,#fff5d9 50%,#ffb17d 55%,transparent 63%) 100% 0 / 320% 100%;
+      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+    }
+    @keyframes trace { from {background-position:100% 0} to {background-position:0 0} }
+    @media (prefers-reduced-motion:no-preference) {
+      .film-teaser::after { animation:trace 1.6s .35s both; }
+      .film-teaser:is(:hover,:focus-within)::after { animation:trace 1.4s reverse both; }
+    }
+    .icon-btn { transition: transform .38s cubic-bezier(.2,1.5,.4,1),background .25s,border-color .25s; }
+    .icon-btn:hover { transform:translate(var(--pull-x,0),var(--pull-y,0)); }
+    .work-stats { gap:20px; }
+    .open-index { min-height:40px; padding:0 16px; font-size:12px; gap:8px; color:var(--cream); }
+    .dock-index { width:40px; min-width:36px; padding:0; border:0; }
+    .open-index svg { width:16px; height:16px; }
+    #work-index { color:var(--cream); width:min(940px,94vw); max-width:none; max-height:90vh; max-height:90dvh; margin:auto; padding:clamp(16px,3vw,36px); border-radius:24px; border:1px solid #f8ddba40; background:radial-gradient(90% 120% at 0% 0%,#38203a,transparent),#15111f; box-shadow:0 36px 100px #03010790; overscroll-behavior:contain; }
+    #work-index:not([open]) { display:none; }
+    #work-index::backdrop { background:#0e091acc; }
+    .index-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+    .index-head span { color:var(--muted); font-size:10px; letter-spacing:.17em; }
+    .index-head h2 { font-size:23px; font-weight:500; margin-top:3px; }
+    .index-close { height:44px; width:44px; }
+    .index-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 16px; }
+    .index-gallery button { display:block; min-width:0; text-align:left; border:0; padding:0; background:transparent; }
+    .index-gallery img { width:100%; height:clamp(90px,15vh,165px); border-radius:12px; object-fit:cover; background:#302039; transition:transform .3s var(--ease); }
+    .index-gallery button:is(:hover,:focus-visible) img { transform:translateY(-4px); box-shadow:0 0 0 1px var(--cream); }
+    .index-gallery strong { font-size:13px; font-weight:500; display:block; margin-top:10px; }
+    .index-gallery small { color:var(--muted); font:11px ui-monospace,monospace; padding-right:9px; }
+    .work [data-category] { scroll-margin-top:98px; }
+    .work .film--rain { margin-top:clamp(62px,7vw,104px); padding-top:clamp(36px,4.8vw,80px); border-top:1px solid var(--line); }
+    .film--cat { grid-template-columns:minmax(0,1fr) minmax(245px,.4fr); }
+    .cat-screen { min-width:0; }
+    .film--cat .film-play { justify-content:flex-end; align-items:flex-start; padding:clamp(18px,3vw,42px); }
+    .film--cat .play-orbit { margin-left:4px; }
+    .film--cat .film-play::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(35deg,#100d1b94,transparent 45%); }
+    .film--cat .film-title { font-size:clamp(25px,2.7vw,44px); letter-spacing:-.025em; }
+    .frame-head { margin:17px 0 11px; font-size:12px; color:var(--muted); letter-spacing:.045em; }
+    .frame-caption { font-size:11px; }
+    .shot-strip { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(6px,1vw,13px); }
+    .shot-strip button { position:relative; display:block; padding:0; margin:0; border:none; border-radius:10px; background:#14101e; min-height:44px; overflow:hidden; transition:transform .3s var(--ease), box-shadow .26s; }
+    .shot-strip img { width:100%; height:100%; object-fit:cover; opacity:.55; transition:opacity .25s; }
+    .shot-strip button[aria-pressed="true"] { box-shadow:0 0 0 2px var(--cream),0 3px 18px #fca76438; }
+    .shot-strip button:is(:hover,:focus-visible,[aria-pressed="true"]) img { opacity:1; }
+    .shot-strip button:hover { transform:translateY(-3px); }
+    .sound-label { display:inline-flex; gap:6px; align-items:center; }
+    .sound-label i,.sound-label i::before,.sound-label i::after { width:2px; height:12px; background:var(--cream); border-radius:2px; display:block; }
+    .sound-label i { position:relative; margin-inline:4px; }
+    .sound-label i::before,.sound-label i::after { content:""; position:absolute; height:7px; top:2px; left:-4px; }
+    .sound-label i::after { left:4px; }
+    .is-playing .sound-label i,.is-playing .sound-label i::before,.is-playing .sound-label i::after { animation:levels .48s alternate infinite; }
+    .is-playing .sound-label i::before { animation-duration:.28s; }
+    .is-playing .sound-label i::after { animation-duration:.37s; }
+    @keyframes levels { from{transform:scaleY(.5)}to{transform:scaleY(1.25)} }
+    .still--soli { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,.4fr); align-items:center; gap:clamp(28px,4vw,72px); margin-bottom:clamp(40px,6vw,88px); }
+    .still--soli .still-caption { padding:0; }
+    .still--soli .film-index { margin-bottom:18px; }
+    .still--soli h3 { font-size:clamp(20px,2vw,32px); line-height:1.2; }
+    .still--soli .soli-name { color:var(--cream); margin:12px 0 15px; font-size:14px; }
+    .detail-picks { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+    .detail-picks button { padding:10px 14px; font-size:12px; gap:8px; min-height:42px; }
+    .detail-picks button::after { content:"＋"; font-size:14px; line-height:1; }
+    @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+      .still-link { transition:transform .5s var(--ease),box-shadow .32s; }
+      .still-link.is-tilting { transform:perspective(1150px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px); box-shadow:0 16px 44px #15071677,0 0 0 1px #ffe4bd7a; transition-duration:.18s; }
+      .still-link::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 46% 80% at var(--gx,50%) var(--gy,50%),#fff8df4a,transparent); mix-blend-mode:screen; opacity:0; transition:opacity .32s; }
+      .still-link.is-tilting::after { opacity:1; }
+      .film-play:hover .play-orbit { transform:translate(var(--pull-x,0),var(--pull-y,0)) scale(1.08); }
+    }
+    @media (min-width:901px) {
+      .film--rain { grid-template-columns:minmax(220px,.33fr) minmax(0,1fr); }
+      .film--rain .film-body { grid-area:1 / 1; }
+      .film--rain .film-media { grid-area:1 / 2; }
+      .film--cat .film-body { margin-bottom:12%; }
+    }
+    @media (max-width:1024px) {
+      .scroll-cue { display:none; }
+      .work-count { display:none; }
+    }
+    @media (max-width:900px) {
+      .film--cat { grid-template-columns:1fr; }
+      .still--soli { grid-template-columns:1fr; gap:20px; }
+      .film-teaser { gap:12px; }
+    }
+    @media (max-width:740px) {
+      .work-stats { display:none; }
+      .shot-strip button { border-radius:6px; }
+      .shot-strip span { font-size:9px; padding:1px 3px; right:2px; bottom:2px; }
+      .film--cat .play-orbit { width:48px; height:48px; margin:0; }
+      .film--cat .play-label { display:none; }
+      .film--cat .film-play[aria-busy=true] .play-label { display:block; }
+      .index-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; }
+      .index-gallery img { height:auto; aspect-ratio:16/9; }
+      .index-gallery strong { font-size:12px; }
+      .index-gallery button:first-child { grid-column:1 / -1; position:relative; border-radius:12px; overflow:hidden; }
+      .index-gallery button:first-child img { height:clamp(85px,13vh,130px); object-position:50% 33%; }
+      .index-gallery button:first-child strong { position:absolute; inset:auto 0 0; padding:24px 12px 10px; color:#fff4e3; background:linear-gradient(transparent,#160c19dc); }
+      .index-gallery button:first-child small { color:inherit; }
+      .index-head { margin-bottom:15px; }
+      .teaser-arrows button { width:40px; height:40px; }
+      .film-teaser { grid-template-columns:32% minmax(0,1fr); }
+      .still--soli .film-index { margin-bottom:11px; }
+      .detail-picks { margin-top:16px; }
+      .frame-head { margin-top:13px; }
+    }
+    @media(max-width:380px), (min-width:769px) and (max-width:835px) {
+      .film-teaser { grid-template-columns:28% minmax(0,1fr); gap:10px; }
+      .teaser-arrows button { width:34px; height:36px; }
+      .pill-btn { padding:8px 10px; }
+      .dock-link { padding-inline:11px; }
+    }
+
+    @media (max-width:360px) {
+      .film-teaser { grid-template-columns:27% minmax(0,1fr); }
+      .pill-btn { padding:7px 8px; gap:4px; font-size:11px; }
+      .index-gallery strong { font-size:11px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -534,6 +679,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   <a class="skip-link" href="#work">跳到视频作品</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></g></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
@@ -560,10 +707,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <a class="icon-btn" href="#contact" aria-label="联系黄锡源" title="联系我"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
           </div>
         </div>
-        <article class="film-teaser fade-up-reveal" data-delay="0.7" aria-label="精选作品，雨中对决">
-          <img class="teaser-thumb" src="assets/v3/rain-teaser.jpg" decoding="async" alt="雨幕中，红衣人迎面挥拳" width="100" height="104">
-          <div class="teaser-body"><h2 class="heading-font">FEATURED / RED RAIN</h2><p>雨中对决<br>动画短片 · 00:30</p></div>
-          <a class="pill-btn" href="#rain-film" data-play="rain-film"><svg aria-hidden="true"><use href="#i-play"/></svg>播放作品</a>
+        <article class="film-teaser fade-up-reveal" aria-label="精选短片" aria-roledescription="轮播">
+          <div class="teaser-image">
+            <img class="teaser-thumb" src="assets/v4/thumb-05.webp" width="280" height="158" alt="" draggable="false">
+            <span class="teaser-time">00:12</span>
+          </div>
+          <div class="teaser-info">
+            <div class="teaser-top heading-font">FEATURED <span class="teaser-num">01 / 03</span></div>
+            <h2 aria-live="polite" aria-atomic="true">猫咪独舞</h2>
+            <div class="teaser-actions">
+              <a class="pill-btn" href="#cat-film" data-play="cat-film"><svg aria-hidden="true"><use href="#i-play"/></svg>播放作品</a>
+              <div class="teaser-arrows" hidden>
+                <button type="button" class="teaser-prev" aria-label="上一部推荐"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+                <button type="button" class="teaser-next" aria-label="下一部推荐"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+              </div>
+            </div>
+          </div>
         </article>
       </div>
       <nav class="hero-nav fade-up-reveal" data-delay="0.3" aria-label="主导航">
@@ -586,24 +745,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <a href="#work" class="dock-link" aria-current="location">作品</a>
     <a href="#about" class="dock-link">经历</a>
     <a href="#contact" class="dock-link">联系</a>
+    <button class="open-index dock-index" type="button" hidden title="作品速览" aria-label="作品速览" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-grid"/></svg></button>
   </nav>
   <main id="main">
     <div class="content-light" aria-hidden="true"></div>
     <section id="work" class="section work" aria-labelledby="work-title">
       <div class="section-head">
         <div><h2 id="work-title" class="heading-font words-pull-up"><span>SELECTED</span><span>WORK.</span></h2><p class="section-lede fade-up-reveal" data-delay=".15">影像与平面作品</p></div>
-        <p class="section-intro fade-up-reveal">五支短片，两组平面。<br>一场雨中的对决，两季纸上的色彩。</p>
+        <p class="section-intro fade-up-reveal">六支短片，三组平面。<br>从草地上的猫步，到海边的夏日配色。</p>
       </div>
       <div class="work-tools">
         <div class="filters" role="group" aria-label="按作品类型筛选">
-          <button class="filter" type="button" data-filter="all" aria-pressed="true">全部<small>07</small></button>
-          <button class="filter" type="button" data-filter="animation" aria-pressed="false">动画<small>01</small></button>
-          <button class="filter" type="button" data-filter="still" aria-pressed="false">平面<small>02</small></button>
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">全部<small>09</small></button>
+          <button class="filter" type="button" data-filter="animation" aria-pressed="false">动画<small>02</small></button>
+          <button class="filter" type="button" data-filter="still" aria-pressed="false">平面<small>03</small></button>
           <button class="filter" type="button" data-filter="tvc" aria-pressed="false">TVC<small>01</small></button>
           <button class="filter" type="button" data-filter="ugc" aria-pressed="false">UGC<small>03</small></button>
         </div>
-        <span class="work-count" aria-live="polite">7 件精选作品</span>
+        <div class="work-stats"><span class="work-count" aria-live="polite">9 件精选作品</span>
+          <button type="button" class="open-index" hidden aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-grid"/></svg>作品速览</button>
+        </div>
       </div>
+
+      <article id="cat-solo" class="film film--featured film--cat" data-category="animation" aria-labelledby="cat-title">
+        <div class="cat-screen">
+          <figure class="film-media media-reveal">
+            <video id="cat-film" playsinline preload="none" width="1280" height="720" aria-label="猫咪独舞，原声动画短片，12 秒" data-src="assets/v4/cat-solo.mp4"></video>
+            <a class="film-play" data-play="cat-film" href="assets/v4/cat-solo.mp4" aria-label="播放猫咪独舞">
+              <img loading="lazy" decoding="async" src="assets/v4/solo-01.webp" width="1024" height="576" alt="草地上，戴着蓝帽子的长毛猫朝镜头抬起前爪">
+              <span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span>
+            </a>
+            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v4/cat-solo.mp4" download="猫咪独舞.mp4">下载视频</a></div>
+          </figure>
+          <div class="frames" hidden>
+            <div class="frame-head"><span>分镜预览</span><span class="frame-caption" aria-live="polite">01　抬爪起拍</span></div>
+            <div class="shot-strip" role="group" aria-label="预览五个镜头，播放时可跳转">
+              <button type="button" data-time="0" data-title="抬爪起拍" data-frame="assets/v4/solo-01.webp" aria-label="第 1 个镜头，抬爪起拍" aria-pressed="true"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-01.webp" alt=""><span>00:00</span></button>
+              <button type="button" data-time="3.47" data-title="贴近镜头" data-frame="assets/v4/solo-02.webp" aria-label="第 2 个镜头，贴近镜头" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-02.webp" alt=""><span>00:03</span></button>
+              <button type="button" data-time="5.28" data-title="侧身踏步" data-frame="assets/v4/solo-03.webp" aria-label="第 3 个镜头，侧身踏步" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-03.webp" alt=""><span>00:05</span></button>
+              <button type="button" data-time="8.37" data-title="腾空转身" data-frame="assets/v4/solo-04.webp" aria-label="第 4 个镜头，腾空转身" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-04.webp" alt=""><span>00:08</span></button>
+              <button type="button" data-time="11.5" data-title="收尾亮相" data-frame="assets/v4/solo-05.webp" aria-label="第 5 个镜头，收尾亮相" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="280" height="158" src="assets/v4/thumb-05.webp" alt=""><span>00:11</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="film-body fade-up-reveal">
+          <span class="film-index heading-font">01 / ANIMATION</span>
+          <h3 class="film-title heading-font" id="cat-title">CAT SOLO</h3>
+          <p class="film-subtitle">猫咪独舞</p>
+          <p class="film-description">一顶小蓝帽，一块草地，十二秒的独舞。猫爪贴上镜头，画面拉远，尾巴也跟着节拍摇摆起来。</p>
+          <div class="film-spec"><span>00:12</span><span>720P</span><span class="sound-label"><i aria-hidden="true"></i>原声</span><a class="original" href="assets/v4/cat-solo.mp4" download="猫咪独舞.mp4">下载短片 ↓</a></div>
+          <details class="film-notes"><summary>影像笔记</summary><p>前几个节拍用近景放大肉垫扑向镜头的瞬间。等舞步展开，镜头退到全身，留出腾空、转身和落地的空间。</p></details>
+        </div>
+      </article>
 
       <article class="film film--featured film--rain" data-category="animation" aria-labelledby="rain-title">
         <figure class="film-media media-reveal">
@@ -612,7 +805,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v3/rain.mp4" download="雨中对决.mp4">下载视频</a></div>
         </figure>
         <div class="film-body fade-up-reveal">
-          <span class="film-index heading-font">01 / ANIMATION</span>
+          <span class="film-index heading-font">02 / ANIMATION</span>
           <h3 class="film-title heading-font" id="rain-title">RED <br>RAIN</h3>
           <p class="film-subtitle">雨中对决</p>
           <p class="film-description">暴雨淹没了脚步声。红衣人从积水中抬起头，穿过一重重鸟居，迎向戴着面具的对手。</p>
@@ -622,7 +815,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </article>
 
       <section class="still-section" id="stills" aria-labelledby="stills-title">
-        <div class="ugc-intro"><h3 id="stills-title">纸上的两季</h3><p class="heading-font">STILL WORK / 02</p></div>
+        <div class="ugc-intro"><h3 id="stills-title">从海边到衣橱</h3><p class="heading-font">STILL WORK / 03</p></div>
+        <article class="still still--soli" data-category="still" id="soli">
+          <a class="still-link" href="assets/v4/soli-2048.webp" aria-label="放大查看 SOLI 防晒乳夏日视觉">
+            <picture>
+              <source media="(max-width:740px)" srcset="assets/v4/soli-720.webp">
+              <img loading="lazy" decoding="async" width="2048" height="1152" src="assets/v4/soli-1440.webp" alt="海边的 SOLI 黄色防晒乳、白框墨镜和橙色冲浪板，搭配移动端广告画面">
+            </picture>
+            <span class="enlarge"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <div class="still-caption">
+            <span class="film-index heading-font">03 / CAMPAIGN</span>
+            <h3 class="heading-font">SOLI SUN MILK</h3>
+            <p class="soli-name">防晒乳 · 夏日主视觉</p>
+            <p>阳光黄、海水蓝和冲浪板上的一抹橙，从手持产品的近景，一直延伸到手机上的竖版画面。</p>
+            <div class="detail-picks" role="group" aria-label="放大查看设计细节" hidden>
+              <button type="button" data-x=".16" data-y=".46">产品包装</button>
+              <button type="button" data-x=".80" data-y=".75">手机画面</button>
+            </div>
+          </div>
+        </article>
         <div class="still-grid">
           <article class="still" data-category="still">
             <a class="still-link" href="assets/v3/moss-2560.webp" aria-label="放大查看《苔绿与莓紫》">
@@ -633,7 +845,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M4 14v6h6M20 4l-7 7M4 20l7-7"/></svg></span>
             </a>
             <div class="still-caption">
-              <span class="film-index heading-font">02 / FASHION</span>
+              <span class="film-index heading-font">04 / FASHION</span>
               <h3>苔绿与莓紫</h3><p>秋装面料双页 · 把灯芯绒、绞花针织与人字纹布样叠在试装照旁，让秋装的配色和触感落在同一张纸上。</p>
             </div>
           </article>
@@ -646,7 +858,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M4 14v6h6M20 4l-7 7M4 20l7-7"/></svg></span>
             </a>
             <div class="still-caption">
-              <span class="film-index heading-font">03 / COLLAGE</span>
+              <span class="film-index heading-font">05 / COLLAGE</span>
               <h3>夏日果市</h3><p>手撕纸三联画 · 樱桃、橙子和青提分占三幅。撕开的纸边露出一角餐桌，蓝色条纹把三段午后日光连在一起。</p>
             </div>
           </article>
@@ -660,7 +872,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/tvc-soda-hd.mp4" target="_blank" rel="noopener">打开原片</a></div>
         </figure>
         <div class="film-body fade-up-reveal" data-delay=".12">
-          <span class="film-index heading-font">04 / TVC</span>
+          <span class="film-index heading-font">06 / TVC</span>
           <h3 class="film-title heading-font" id="tvc-title">GRAPE<br>IN MOTION</h3>
           <p class="film-subtitle">葡萄汽水的开罐时刻</p>
           <p class="film-description">开罐的瞬间、翻涌的气泡和倒入杯中的紫色汽水，组成这支 15 秒广告。橙紫对比与连续运动，带出饮品的清爽印象。</p>
@@ -678,7 +890,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <a class="film-play" data-play="ugc-01-film" aria-label="观看穿搭 UGC" href="assets/v2/ugc-01-720.mp4"><img loading="lazy" decoding="async" width="834" height="1112" src="assets/v2/poster-ugc-01.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
               <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/ugc-01.mp4" target="_blank" rel="noopener">打开原片</a></div>
             </figure>
-            <div class="film-body fade-up-reveal" data-delay=".12"><span class="film-index heading-font">05 / UGC</span><h3 class="film-title heading-font" id="ugc-01-title">STRIPES, STYLED.</h3><p class="film-subtitle">条纹短裙的日常搭配</p><p class="film-description">黑色上衣与条纹短裙，通过试穿和走动展示上身效果。黄色丝袜和墨镜的加入，为同一套穿搭带来新的变化。</p><div class="film-spec"><span>00:15</span><span>3:4</span><span>服装试穿</span><a class="original" target="_blank" rel="noopener" href="assets/ugc-01.mp4">原片 ↗</a></div><details class="film-notes"><summary>影像笔记</summary><p>从完整穿搭到近距离展示，用走动补充版型和整体比例。保持同一套基础搭配，让配饰变化成为清楚的观看线索。</p></details></div>
+            <div class="film-body fade-up-reveal" data-delay=".12"><span class="film-index heading-font">07 / UGC</span><h3 class="film-title heading-font" id="ugc-01-title">STRIPES, STYLED.</h3><p class="film-subtitle">条纹短裙的日常搭配</p><p class="film-description">黑色上衣与条纹短裙，通过试穿和走动展示上身效果。黄色丝袜和墨镜的加入，为同一套穿搭带来新的变化。</p><div class="film-spec"><span>00:15</span><span>3:4</span><span>服装试穿</span><a class="original" target="_blank" rel="noopener" href="assets/ugc-01.mp4">原片 ↗</a></div><details class="film-notes"><summary>影像笔记</summary><p>从完整穿搭到近距离展示，用走动补充版型和整体比例。保持同一套基础搭配，让配饰变化成为清楚的观看线索。</p></details></div>
           </article>
           <article class="film" data-category="ugc" aria-labelledby="ugc-02-title" style="--film-width:315px; --film-ratio:9 / 16; --film-aspect:.5625">
             <figure class="film-media media-reveal">
@@ -686,7 +898,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <a class="film-play" data-play="ugc-02-film" aria-label="观看帆布包 UGC" href="assets/v2/ugc-02-720.mp4"><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/v2/poster-ugc-02.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
               <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/ugc-02.mp4?v=2" target="_blank" rel="noopener">打开原片</a></div>
             </figure>
-            <div class="film-body fade-up-reveal" data-delay=".12"><span class="film-index heading-font">06 / UGC</span><h3 class="film-title heading-font" id="ugc-02-title">SMALL JOYS.</h3><p class="film-subtitle">日常随身的帆布托特包</p><p class="film-description">从黑猫与书本图案的近景，到肩背、装物和挂放，这段居家分享让一只帆布包的样子和用法都清楚可见。</p><div class="film-spec"><span>00:30</span><span>9:16</span><span>生活方式口播</span><a class="original" target="_blank" rel="noopener" href="assets/ugc-02.mp4">原片 ↗</a></div><details class="film-notes"><summary>影像笔记</summary><p>把人物口播与产品细节交替安排，用具体动作补充说明。暖光和舒缓节奏贯穿整段，让展示更接近日常分享的语气。</p></details></div>
+            <div class="film-body fade-up-reveal" data-delay=".12"><span class="film-index heading-font">08 / UGC</span><h3 class="film-title heading-font" id="ugc-02-title">SMALL JOYS.</h3><p class="film-subtitle">日常随身的帆布托特包</p><p class="film-description">从黑猫与书本图案的近景，到肩背、装物和挂放，这段居家分享让一只帆布包的样子和用法都清楚可见。</p><div class="film-spec"><span>00:30</span><span>9:16</span><span>生活方式口播</span><a class="original" target="_blank" rel="noopener" href="assets/ugc-02.mp4">原片 ↗</a></div><details class="film-notes"><summary>影像笔记</summary><p>把人物口播与产品细节交替安排，用具体动作补充说明。暖光和舒缓节奏贯穿整段，让展示更接近日常分享的语气。</p></details></div>
           </article>
           <article class="film" data-category="ugc" aria-labelledby="ugc-03-title" style="--film-width:315px; --film-ratio:9 / 16; --film-aspect:.5625">
             <figure class="film-media media-reveal">
@@ -695,7 +907,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/ugc-03.mp4" target="_blank" rel="noopener">打开原片</a></div>
             </figure>
             <div class="film-body fade-up-reveal" data-delay=".12">
-              <span class="film-index heading-font">07 / UGC</span>
+              <span class="film-index heading-font">09 / UGC</span>
               <h3 class="film-title heading-font" id="ugc-03-title">SOFT DETAILS.</h3>
               <p class="film-subtitle">白色系带上衣试穿</p>
               <p class="film-description">走近镜头，展示方领、前襟系带与荷叶边，再回到牛仔短裤的整体搭配。用一段简短的试穿分享，呈现衣服的细节和上身效果。</p>
@@ -752,6 +964,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <footer class="footer"><p>© 2026 黄锡源 · AIGC 作品集</p><a href="#top">回到封面<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></footer>
     </section>
   </main>
+  <dialog id="work-index" aria-labelledby="index-title">
+    <div class="index-head">
+      <div><span class="heading-font">WORK INDEX</span><h2 id="index-title">作品速览</h2></div>
+      <button type="button" aria-label="关闭速览" class="index-close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="index-gallery"></div>
+  </dialog>
   <dialog id="art-viewer" class="viewer" aria-labelledby="art-title">
     <div class="viewer-bar"><h2 class="viewer-title" id="art-title"></h2><button class="viewer-close" type="button" aria-label="关闭大图" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     <div class="viewer-stage"><img class="viewer-image" alt=""></div>
@@ -990,12 +1209,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const image = viewer.querySelector('.viewer-image');
         const zoom = viewer.querySelector('.zoom');
         let active = 0;
-        function magnify(on) {
+        function magnify(on, x = .5, y = .5) {
           stage.classList.toggle('zoomed', on);
           zoom.setAttribute('aria-pressed', String(on));
           zoom.textContent = on ? '查看全图' : '放大细节';
-          stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
-          stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
+          stage.scrollLeft = stage.scrollWidth * x - stage.clientWidth / 2;
+          stage.scrollTop = stage.scrollHeight * y - stage.clientHeight / 2;
         }
         function showArt(index) {
           active = (index + artLinks.length) % artLinks.length;
@@ -1021,6 +1240,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           document.documentElement.classList.add('viewing');
           showArt(index);
         }));
+        const picks = document.querySelector('.detail-picks');
+        picks.hidden = false;
+        picks.addEventListener('click', event => {
+          const button = event.target.closest('button');
+          if (!button) return;
+          document.querySelector('#soli .still-link').click();
+          magnify(true, Number(button.dataset.x), Number(button.dataset.y));
+        });
         viewer.addEventListener('close', () => {
           document.documentElement.classList.remove('viewing');
           image.onerror = null;
@@ -1047,5 +1274,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     })();
   </script>
+  <script src="assets/v4/portfolio.js" defer></script>
 </body>
 </html>
