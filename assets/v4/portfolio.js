@@ -16,6 +16,7 @@
   const slides = [
     ['cat-film','猫咪独舞','00:12','assets/v4/thumb-05.webp'],
     ['rain-film','雨中对决','00:30','assets/v3/rain-teaser.jpg'],
+    ['battle-film','最甜的一战','00:20','assets/v5/mini-02.webp'],
     ['tvc-film','葡萄汽水','00:15','assets/v2/teaser.jpg']
   ];
   let current = 0;
@@ -25,7 +26,7 @@
     const link = $(card,'.pill-btn');
     $(card,'.teaser-thumb').src = poster;
     $(card,'.teaser-time').textContent = time;
-    $(card,'.teaser-num').textContent = '0' + (current + 1) + ' / 03';
+    $(card,'.teaser-num').textContent = String(current + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
     $(card,'h2').textContent = title;
     link.dataset.play = id;
     link.href = '#' + id;
@@ -57,50 +58,54 @@
   }, {passive:false});
 
   // The contact sheet is independent of the video until the first play gesture.
-  const cat = document.getElementById('cat-solo');
-  const video = $(cat,'video');
-  const cover = $(cat,'.film-play');
-  const still = $(cover,'img');
-  const shots = Array.from(cat.querySelectorAll('.shot-strip button'));
-  const caption = $(cat,'.frame-caption');
-  const head = $(cat,'.frame-head span');
-  let frame = 0;
-  function mark(index) {
-    if (index === frame) return;
-    frame = index;
-    shots.forEach((button,i) => button.setAttribute('aria-pressed',String(i === frame)));
-    caption.textContent = '0' + (index + 1) + '　' + shots[index].dataset.title;
-  }
-  shots.forEach((button,index) => {
-    button.onclick = () => {
-      mark(index);
-      if (video.readyState > 0 && !video.error) {
-        video.currentTime = Number(button.dataset.time);
-        cover.hidden = true;
-      } else {
-        still.src = button.dataset.frame;
-        still.alt = '猫咪独舞 · ' + button.dataset.title;
-        enter(still, 0);
-      }
-    };
+  document.querySelectorAll('.film--storyboard').forEach(film => {
+    const title = $(film,'.film-subtitle').textContent;
+    const video = $(film,'video');
+    const cover = $(film,'.film-play');
+    const still = $(cover,'img');
+    const initialAlt = still.alt;
+    const shots = Array.from(film.querySelectorAll('.shot-strip button'));
+    const caption = $(film,'.frame-caption');
+    const head = $(film,'.frame-head span');
+    let frame = 0;
+    function mark(index) {
+      if (index === frame) return;
+      frame = index;
+      shots.forEach((button,i) => button.setAttribute('aria-pressed',String(i === frame)));
+      caption.textContent = '0' + (index + 1) + '　' + shots[index].dataset.title;
+    }
+    shots.forEach((button,index) => {
+      button.onclick = () => {
+        mark(index);
+        if (video.readyState > 0 && !video.error) {
+          video.currentTime = Number(button.dataset.time);
+          cover.hidden = true;
+        } else {
+          still.src = button.dataset.frame;
+          still.alt = title + ' · ' + button.dataset.title;
+          enter(still, 0);
+        }
+      };
+    });
+    video.addEventListener('playing', () => {
+      head.textContent = '跳转镜头';
+      caption.setAttribute('aria-live','off');
+    });
+    video.addEventListener('timeupdate', () => {
+      if (video.ended) return;
+      let next = 0;
+      while (next < shots.length - 1 && video.currentTime >= +shots[next + 1].dataset.time) next++;
+      mark(next);
+    });
+    video.addEventListener('ended', () => {
+      mark(0);
+      still.src = shots[0].dataset.frame;
+      still.alt = initialAlt;
+      head.textContent = '分镜预览';
+      caption.setAttribute('aria-live','polite');
+    });
+    $(film,'.frames').hidden = false;
   });
-  video.addEventListener('playing', () => {
-    head.textContent = '跳转镜头';
-    caption.setAttribute('aria-live','off');
-  });
-  video.addEventListener('timeupdate', () => {
-    if (video.ended) return;
-    let next = 0;
-    while (next < shots.length - 1 && video.currentTime >= +shots[next + 1].dataset.time) next++;
-    mark(next);
-  });
-  video.addEventListener('ended', () => {
-    mark(0);
-    still.src = shots[0].dataset.frame;
-    still.alt = '猫咪独舞 · 抬爪起拍';
-    caption.setAttribute('aria-live','polite');
-  });
-  $(cat,'.frames').hidden = false;
 
   // A poster-only contact sheet allows direct navigation on narrow screens.
   const panel = document.getElementById('work-index');
@@ -114,8 +119,8 @@
         const image = new Image();
         image.alt = '';
         image.decoding = 'async';
-        const preview = item === cat ? shots[4].querySelector('img') : $(item,'.film-play img, .still-link img');
-        image.src = preview.currentSrc || preview.src;
+        const preview = $(item,'.film-play img, .still-link img');
+        image.src = item.dataset.indexPoster || preview.currentSrc || preview.src;
         const name = document.createElement('strong');
         const number = document.createElement('small');
         number.textContent = String(i + 1).padStart(2,'0');
