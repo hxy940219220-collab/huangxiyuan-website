@@ -450,8 +450,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     html:not(.js) .filters { display: none; }
     .original, .media-error button { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
     .original { font-size: 12px; }
+    .quality { font-size: 12px; line-height: 1.4; background: none; border: 0; color: var(--cream); margin: -10px 0; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
     .media-error { position: absolute; left: 0; right: 0; top: 0; padding: 9px 12px; text-align: center; background: #251b2df2; }
-    .media-error button { font: inherit; border: 0; padding: 2px 9px; background: transparent; }
+    .media-error button { font: inherit; border: 0; padding: 6px 12px; background: transparent; }
     @supports not (color: oklch(50% .1 90)) {
       :root { --ink: #140f19; --scene: #1c1627; --surface: #20172b; --cream: #fbdbaf; --muted: #d3bca9; --label: #cdb9ae; --orange: #fe8959; --line: #483a48; --card: #20182ce6; }
       .hero-shade { background: linear-gradient(90deg, #130c1aba, transparent 75%); }
@@ -772,12 +773,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <article id="sweetest-battle" class="film film--featured film--storyboard film--battle" data-category="animation" data-index-poster="assets/v5/mini-02.webp" aria-labelledby="battle-title">
         <div class="storyboard-screen">
           <figure class="film-media media-reveal">
-            <video id="battle-film" playsinline preload="none" width="1280" height="720" aria-label="最甜的一战，动画复刻短片，英语原声，中文字幕，20 秒" data-src="assets/v5/sweetest-battle-zh.mp4"></video>
-            <a class="film-play" data-play="battle-film" href="assets/v5/sweetest-battle-zh.mp4" aria-label="播放最甜的一战">
+            <video id="battle-film" playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="最甜的一战，动画复刻短片，英语原声，中文字幕，20 秒" data-src="assets/v5/sweetest-battle-zh.mp4" data-lite="assets/v6/battle.mp4"></video>
+            <a class="film-play" data-play="battle-film" href="assets/v6/battle.mp4" aria-label="播放最甜的一战">
               <img loading="lazy" decoding="async" src="assets/v5/battle-01.webp" width="1024" height="576" alt="石殿里，白发战士肩扛巨锤，身后的石巨人高高举起拳头">
               <span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span>
             </a>
-            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v5/sweetest-battle-zh.mp4" download="最甜的一战-中文字幕.mp4">下载视频</a></div>
+            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/battle.mp4" target="_blank" rel="noopener">直接打开</a></div>
           </figure>
           <div class="frames" hidden>
             <div class="frame-head"><span>分镜预览</span><span class="frame-caption" aria-live="polite">01　石殿迎战</span></div>
@@ -803,12 +804,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <article id="cat-solo" data-index-poster="assets/v4/thumb-05.webp" class="film film--featured film--storyboard" data-category="animation" aria-labelledby="cat-title">
         <div class="storyboard-screen">
           <figure class="film-media media-reveal">
-            <video id="cat-film" playsinline preload="none" width="1280" height="720" aria-label="猫咪独舞，原声动画短片，12 秒" data-src="assets/v4/cat-solo.mp4"></video>
-            <a class="film-play" data-play="cat-film" href="assets/v4/cat-solo.mp4" aria-label="播放猫咪独舞">
+            <video id="cat-film" playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="猫咪独舞，原声动画短片，12 秒" data-src="assets/v4/cat-solo.mp4" data-lite="assets/v6/cat.mp4"></video>
+            <a class="film-play" data-play="cat-film" href="assets/v6/cat.mp4" aria-label="播放猫咪独舞">
               <img loading="lazy" decoding="async" src="assets/v4/solo-01.webp" width="1024" height="576" alt="草地上，戴着蓝帽子的长毛猫朝镜头抬起前爪">
               <span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span>
             </a>
-            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v4/cat-solo.mp4" download="猫咪独舞.mp4">下载视频</a></div>
+            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/cat.mp4" target="_blank" rel="noopener">直接打开</a></div>
           </figure>
           <div class="frames" hidden>
             <div class="frame-head"><span>分镜预览</span><span class="frame-caption" aria-live="polite">01　抬爪起拍</span></div>
@@ -833,9 +834,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       <article class="film film--featured film--rain" data-category="animation" aria-labelledby="rain-title">
         <figure class="film-media media-reveal">
-          <video id="rain-film" playsinline preload="none" width="848" height="480" aria-label="雨中对决，动画短片，30 秒" data-src="assets/v3/rain.mp4"></video>
-          <a class="film-play" data-play="rain-film" href="assets/v3/rain.mp4" aria-label="播放雨中对决"><img loading="lazy" decoding="async" src="assets/v3/rain-poster.jpg" width="848" height="480" alt="红衣人在冷雨中挥拳击中面具"><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-          <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v3/rain.mp4" download="雨中对决.mp4">下载视频</a></div>
+          <video id="rain-film" playsinline webkit-playsinline preload="none" width="848" height="480" aria-label="雨中对决，动画短片，30 秒" data-src="assets/v3/rain.mp4" data-lite="assets/v6/rain.mp4"></video>
+          <a class="film-play" data-play="rain-film" href="assets/v6/rain.mp4" aria-label="播放雨中对决"><img loading="lazy" decoding="async" src="assets/v3/rain-poster.jpg" width="848" height="480" alt="红衣人在冷雨中挥拳击中面具"><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
+          <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/rain.mp4" target="_blank" rel="noopener">直接打开</a></div>
         </figure>
         <div class="film-body fade-up-reveal">
           <span class="film-index heading-font">03 / ANIMATION</span>
@@ -900,9 +901,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       <article class="film film--featured film--commercial" data-category="tvc" aria-labelledby="tvc-title">
         <figure class="film-media media-reveal">
-          <video id="tvc-film" width="1920" height="1080" aria-label="葡萄汽水 TVC，约 15 秒" playsinline preload="none" data-src="assets/v2/tvc-soda-hd-720.mp4"></video>
-              <a class="film-play" data-play="tvc-film" aria-label="观看 TVC" href="assets/v2/tvc-soda-hd-720.mp4"><img loading="lazy" decoding="async" width="1920" height="1080" src="assets/v2/poster-tvc-hd.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-          <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/tvc-soda-hd.mp4" target="_blank" rel="noopener">打开原片</a></div>
+          <video id="tvc-film" width="1920" height="1080" aria-label="葡萄汽水 TVC，约 15 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/tvc-soda-hd-720.mp4" data-lite="assets/v6/tvc.mp4"></video>
+              <a class="film-play" data-play="tvc-film" aria-label="观看 TVC" href="assets/v6/tvc.mp4"><img loading="lazy" decoding="async" width="1920" height="1080" src="assets/v2/poster-tvc-hd.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
+          <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/tvc.mp4" target="_blank" rel="noopener">直接打开</a></div>
         </figure>
         <div class="film-body fade-up-reveal" data-delay=".12">
           <span class="film-index heading-font">07 / TVC</span>
@@ -919,25 +920,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="ugc-pair">
           <article class="film" data-category="ugc" aria-labelledby="ugc-01-title" style="--film-width:420px; --film-ratio:834 / 1112; --film-aspect:.75">
             <figure class="film-media media-reveal">
-              <video id="ugc-01-film" width="834" height="1112" aria-label="条纹裙日常穿搭 UGC，约 15 秒" playsinline preload="none" data-src="assets/v2/ugc-01-720.mp4"></video>
-              <a class="film-play" data-play="ugc-01-film" aria-label="观看穿搭 UGC" href="assets/v2/ugc-01-720.mp4"><img loading="lazy" decoding="async" width="834" height="1112" src="assets/v2/poster-ugc-01.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/ugc-01.mp4" target="_blank" rel="noopener">打开原片</a></div>
+              <video id="ugc-01-film" width="834" height="1112" aria-label="条纹裙日常穿搭 UGC，约 15 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/ugc-01-720.mp4" data-lite="assets/v6/ugc-01.mp4"></video>
+              <a class="film-play" data-play="ugc-01-film" aria-label="观看穿搭 UGC" href="assets/v6/ugc-01.mp4"><img loading="lazy" decoding="async" width="834" height="1112" src="assets/v2/poster-ugc-01.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
+              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/ugc-01.mp4" target="_blank" rel="noopener">直接打开</a></div>
             </figure>
             <div class="film-body fade-up-reveal" data-delay=".12"><span class="film-index heading-font">08 / UGC</span><h3 class="film-title heading-font" id="ugc-01-title">STRIPES, STYLED.</h3><p class="film-subtitle">条纹短裙的日常搭配</p><p class="film-description">黑色上衣与条纹短裙，通过试穿和走动展示上身效果。黄色丝袜和墨镜的加入，为同一套穿搭带来新的变化。</p><div class="film-spec"><span>00:15</span><span>3:4</span><span>服装试穿</span><a class="original" target="_blank" rel="noopener" href="assets/ugc-01.mp4">原片 ↗</a></div><details class="film-notes"><summary>影像笔记</summary><p>从完整穿搭到近距离展示，用走动补充版型和整体比例。保持同一套基础搭配，让配饰变化成为清楚的观看线索。</p></details></div>
           </article>
           <article class="film" data-category="ugc" aria-labelledby="ugc-02-title" style="--film-width:315px; --film-ratio:9 / 16; --film-aspect:.5625">
             <figure class="film-media media-reveal">
-              <video id="ugc-02-film" width="1080" height="1920" aria-label="帆布包生活分享 UGC，约 30 秒" playsinline preload="none" data-src="assets/v2/ugc-02-720.mp4"></video>
-              <a class="film-play" data-play="ugc-02-film" aria-label="观看帆布包 UGC" href="assets/v2/ugc-02-720.mp4"><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/v2/poster-ugc-02.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/ugc-02.mp4?v=2" target="_blank" rel="noopener">打开原片</a></div>
+              <video id="ugc-02-film" width="1080" height="1920" aria-label="帆布包生活分享 UGC，约 30 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/ugc-02-720.mp4" data-lite="assets/v6/ugc-02.mp4"></video>
+              <a class="film-play" data-play="ugc-02-film" aria-label="观看帆布包 UGC" href="assets/v6/ugc-02.mp4"><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/v2/poster-ugc-02.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
+              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/ugc-02.mp4" target="_blank" rel="noopener">直接打开</a></div>
             </figure>
             <div class="film-body fade-up-reveal" data-delay=".12"><span class="film-index heading-font">09 / UGC</span><h3 class="film-title heading-font" id="ugc-02-title">SMALL JOYS.</h3><p class="film-subtitle">日常随身的帆布托特包</p><p class="film-description">从黑猫与书本图案的近景，到肩背、装物和挂放，这段居家分享让一只帆布包的样子和用法都清楚可见。</p><div class="film-spec"><span>00:30</span><span>9:16</span><span>生活方式口播</span><a class="original" target="_blank" rel="noopener" href="assets/ugc-02.mp4">原片 ↗</a></div><details class="film-notes"><summary>影像笔记</summary><p>把人物口播与产品细节交替安排，用具体动作补充说明。暖光和舒缓节奏贯穿整段，让展示更接近日常分享的语气。</p></details></div>
           </article>
           <article class="film" data-category="ugc" aria-labelledby="ugc-03-title" style="--film-width:315px; --film-ratio:9 / 16; --film-aspect:.5625">
             <figure class="film-media media-reveal">
-              <video id="ugc-03-film" width="720" height="1280" aria-label="白色系带上衣试穿 UGC，约 10 秒" playsinline preload="none" data-src="assets/v2/ugc-03-720.mp4"></video>
-              <a class="film-play" data-play="ugc-03-film" aria-label="观看上衣试穿 UGC" href="assets/v2/ugc-03-720.mp4"><img loading="lazy" decoding="async" width="720" height="1280" src="assets/v2/poster-ugc-03.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/ugc-03.mp4" target="_blank" rel="noopener">打开原片</a></div>
+              <video id="ugc-03-film" width="720" height="1280" aria-label="白色系带上衣试穿 UGC，约 10 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/ugc-03-720.mp4" data-lite="assets/v6/ugc-03.mp4"></video>
+              <a class="film-play" data-play="ugc-03-film" aria-label="观看上衣试穿 UGC" href="assets/v6/ugc-03.mp4"><img loading="lazy" decoding="async" width="720" height="1280" src="assets/v2/poster-ugc-03.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
+              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/ugc-03.mp4" target="_blank" rel="noopener">直接打开</a></div>
             </figure>
             <div class="film-body fade-up-reveal" data-delay=".12">
               <span class="film-index heading-font">10 / UGC</span>
@@ -1137,7 +1138,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         works.forEach(film => {
           film.hidden = category !== 'all' && film.dataset.category !== category;
           const player = film.querySelector('video');
-          if (film.hidden) { if (player) player.pause(); }
+          if (film.hidden) { if (player) players.get(player).release(); }
           else {
             count++;
             if (animate && !reduceMotion.matches && typeof film.animate === 'function') {
@@ -1159,79 +1160,209 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
       }));
 
-      function startPlayback(video) {
-        // Keep src out of the DOM until the user chooses a specific film.
-        if (!video.hasAttribute('src')) {
-          video.controls = true;
-          video.poster = video.closest('.film').querySelector('.film-play img').src;
-          video.src = video.dataset.src;
-        }
-        const playback = video.play();
-        if (playback) playback.catch(error => {
-          if (error.name === 'NotAllowedError') {
-            video.closest('.film').querySelector('.film-play').hidden = true;
-            announce('请使用播放器上的播放按钮');
-          }
-        });
+      // Only the selected film can own a stream, a fallback download or a stall timer.
+      const players = new Map();
+      let activePlayer = null;
+      let preferLite = false;
+      function startLite() {
+        const network = navigator.connection;
+        if (preferLite || (network && (network.saveData || /2g|3g/.test(network.effectiveType)))) return true;
+        if (network && network.downlink > 0) return network.downlink < 5;
+        return matchMedia('(pointer: coarse), (max-width: 740px)').matches;
       }
 
       videos.forEach(video => {
         const film = video.closest('.film');
-        const playButton = film.querySelector('.film-play');
+        const cover = film.querySelector('.film-play');
+        const label = cover.querySelector('.play-label');
         const notice = film.querySelector('.media-error');
-        let timer;
-        function clearNotice() {
-          clearTimeout(timer);
-          notice.hidden = true;
+        const retry = notice.querySelector('button');
+        const quality = document.createElement('button');
+        quality.type = 'button';
+        quality.className = 'quality';
+        quality.hidden = true;
+        film.querySelector('.film-spec').append(quality);
+
+        let mode, timer, request, blobURL;
+        let position = 0;
+        let attempt = 0;
+        let lastWait = 0;
+        let lastProgress = 0;
+
+        function message(text) {
+          notice.querySelector('span').textContent = text;
+          notice.hidden = !text;
         }
-        function showNotice(message) {
+        function busy(text) {
+          if (text) cover.setAttribute('aria-busy', 'true');
+          else cover.removeAttribute('aria-busy');
+          label.textContent = text || 'PLAY FILM';
+        }
+        function release() {
+          ++attempt;
           clearTimeout(timer);
-          notice.querySelector('span').textContent = message;
-          notice.hidden = false;
+          if (request) request.abort();
+          request = null;
+          if (video.hasAttribute('src')) {
+            if (video.currentTime > 0 && !video.ended) position = video.currentTime;
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+          }
+          if (blobURL) URL.revokeObjectURL(blobURL);
+          blobURL = null;
+          film.classList.remove('is-playing');
+          quality.hidden = true;
+          cover.hidden = false;
+          video.controls = false;
+          busy('');
+          message('');
+          mode = null;
+          if (activePlayer === player) activePlayer = null;
+        }
+        function failed() {
+          release();
+          message(navigator.onLine === false ? '网络已断开，请联网后重试' : '暂时无法播放');
+        }
+        function recover() {
+          if (!mode) return;
+          if (navigator.onLine === false) return failed();
+          if (mode === 'src') {
+            preferLite = true;
+            announce('已切换到流畅版');
+            load('lite');
+          } else if (mode === 'lite' && location.protocol !== 'file:') {
+            load('file');
+          } else failed();
         }
         function watchBuffer() {
-          clearTimeout(timer);
+          if (timer || video.paused || !mode) return;
+          const now = performance.now();
+          const repeated = lastWait && now - lastWait < 8000;
+          if (video.currentTime > 0 && !video.seeking) lastWait = now;
           timer = setTimeout(() => {
-            if (!video.paused && video.readyState < 3) showNotice('视频缓冲较慢');
-          }, 4500);
+            timer = null;
+            if (video.paused || video.readyState >= 3) return;
+            // A stream can stop after its first few frames. Keep useful bytes
+            // on slow connections, but recover if the transfer stops entirely.
+            if (mode === 'src' || (mode === 'lite' && performance.now() - lastProgress >= 7500)) {
+              recover();
+            } else {
+              message('正在缓冲，可以直接打开视频');
+              if (mode === 'lite') watchBuffer();
+            }
+          }, mode === 'src' ? (repeated ? 900 : 3500) : 8000);
         }
+        function play() {
+          const id = attempt;
+          const pending = video.play();
+          if (!pending) return;
+          pending.catch(error => {
+            if (id !== attempt || error.name === 'AbortError') return;
+            if (error.name === 'NotAllowedError') {
+              // Some mobile browsers need a new gesture after a source switch.
+              clearTimeout(timer);
+              timer = null;
+              cover.hidden = false;
+              busy('');
+              label.textContent = '点按继续播放';
+              announce('请点按画面继续播放');
+            } else recover();
+          });
+        }
+        function setSource(url) {
+          video.controls = true;
+          video.poster = cover.querySelector('img').src;
+          video.src = url;
+          play();
+        }
+        function load(next) {
+          if (activePlayer) activePlayer.release();
+          activePlayer = player;
+          mode = next;
+          lastWait = 0;
+          lastProgress = performance.now();
+          timer = null;
+          message('');
+          busy('加载中…');
+          quality.hidden = false;
+          quality.textContent = mode === 'src' ? '切换流畅版' : '切换清晰版';
+          if (mode !== 'file') return setSource(video.dataset[mode]);
+
+          // Some connections fail Range requests. Fetch the small MP4 once as
+          // a regular GET, with visible progress and a bounded lifetime.
+          busy('正在重新加载…');
+          const xhr = request = new XMLHttpRequest();
+          xhr.open('GET', video.dataset.lite);
+          xhr.responseType = 'blob';
+          xhr.timeout = 35000;
+          xhr.onprogress = event => {
+            if (event.lengthComputable) busy('加载中 ' + Math.round(event.loaded / event.total * 100) + '%');
+          };
+          xhr.onerror = xhr.ontimeout = failed;
+          xhr.onload = () => {
+            request = null;
+            if (xhr.status !== 200 || !xhr.response.size) return failed();
+            blobURL = URL.createObjectURL(xhr.response);
+            setSource(blobURL);
+          };
+          xhr.send();
+        }
+        function start() {
+          if (!mode) load(startLite() ? 'lite' : 'src');
+          else if (!request && video.paused) play();
+        }
+        const player = { start, release };
+        players.set(video, player);
+
+        video.addEventListener('loadedmetadata', () => {
+          if (position && position < video.duration) video.currentTime = position;
+          position = 0;
+        });
         video.addEventListener('play', () => {
-          videos.forEach(other => { if (other !== video) other.pause(); });
-          playButton.setAttribute('aria-busy','true');
-          playButton.querySelector('.play-label').textContent = '加载中…';
+          if (video.paused) return;
+          message('');
+          busy('加载中…');
           watchBuffer();
         });
         video.addEventListener('waiting', watchBuffer);
+        video.addEventListener('progress', () => { lastProgress = performance.now(); });
         video.addEventListener('playing', () => {
-          clearNotice();
-          playButton.hidden = true;
+          if (video.paused) return;
+          clearTimeout(timer);
+          timer = null;
+          message('');
+          busy('');
+          cover.hidden = true;
           film.classList.add('is-playing');
         });
         video.addEventListener('pause', () => {
-          playButton.removeAttribute('aria-busy');
-          playButton.querySelector('.play-label').textContent = 'PLAY FILM';
+          if (!video.paused || !mode || request) return;
+          clearTimeout(timer);
+          timer = null;
+          busy('');
           film.classList.remove('is-playing');
-          if (!video.error) clearNotice();
+          if (!video.error) message('');
         });
-        video.addEventListener('ended', () => { playButton.hidden = false; });
-        video.addEventListener('error', () => {
-          playButton.hidden = true;
-          showNotice('视频暂时无法播放');
+        video.addEventListener('ended', () => {
+          position = 0;
+          cover.hidden = false;
         });
-        notice.querySelector('button').addEventListener('click', () => {
-          clearNotice();
-          video.load();
-          startPlayback(video);
-        });
+        video.addEventListener('error', () => { if (video.error) recover(); });
+        retry.addEventListener('click', () => load('lite'));
+        quality.addEventListener('click', () => load(mode === 'src' ? 'lite' : 'src'));
       });
       document.querySelectorAll('[data-play]').forEach(button => button.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
         event.preventDefault();
         if (button.closest('.hero')) setFilter('all', false);
         const video = document.getElementById(button.dataset.play);
-        if (video.error) video.load();
-        startPlayback(video);
+        players.get(video).start();
         video.focus({ preventScroll: true });
         video.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      }));
+      document.querySelectorAll('.open-index').forEach(button => button.addEventListener('click', () => {
+        if (activePlayer) activePlayer.release();
       }));
       document.documentElement.classList.add('js');
 
@@ -1268,7 +1399,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         artLinks.forEach((link,index) => link.addEventListener('click', event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey) return;
           event.preventDefault();
-          videos.forEach(video => video.pause());
+          if (activePlayer) activePlayer.release();
           viewer.showModal();
           document.documentElement.classList.add('viewing');
           showArt(index);
