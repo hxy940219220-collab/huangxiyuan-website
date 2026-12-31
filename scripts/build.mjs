@@ -7,6 +7,11 @@ const output = path.join(root, 'dist');
 // Catch missing uploads and non-streamable exports before publishing.
 const html = await readFile(path.join(root, 'index.html'), 'utf8');
 for (const [tag] of html.matchAll(/<video\b[^>]*>/gi)) {
+  if (!tag.includes('preload="none"') || /\s(?:autoplay|src)\b/i.test(tag)) throw new Error('Expected poster-only video: ' + tag);
+  const fallback = tag.match(/data-webm="([^"]+)"/)?.[1];
+  if (!fallback || (await readFile(path.join(root, fallback))).readUInt32BE(0) !== 0x1a45dfa3) {
+    throw new Error('Missing WebM fallback: ' + tag);
+  }
   const paths = ['src', 'lite'].map(key => tag.match(new RegExp('data-' + key + '="([^"]+)"'))?.[1]);
   if (!paths[0] || !paths[1] || paths[0] === paths[1]) throw new Error('Expected two video sources: ' + tag);
   for (const source of paths) {
