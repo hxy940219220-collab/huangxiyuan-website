@@ -58,6 +58,85 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/assets/v8/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/playback/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/playback/:path*",
+      "destination": "/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-fetch-mode",
+          "value": "navigate"
+        }
+      ]
+    },
+    {
+      "source": "/playback/:path*",
+      "destination": "/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-fetch-site",
+          "value": "cross-site"
+        }
+      ]
+    },
+    {
+      "source": "/playback/:path*",
+      "destination": "/",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "header",
+          "key": "sec-fetch-dest"
+        },
+        {
+          "type": "header",
+          "key": "referer"
+        },
+        {
+          "type": "header",
+          "key": "range"
+        },
+        {
+          "type": "header",
+          "key": "x-portfolio-playback"
+        }
+      ]
     }
   ]
 }

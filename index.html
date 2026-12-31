@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1b1420">
-  <meta name="description" content="黄锡源的 AIGC 编导作品集，收录 DAY LIFT 气泡乌龙茶广告、古装短剧《夫君，成全你》、动画《最甜的一战》《猫咪独舞》《雨中对决》、SOLI 防晒乳主视觉、秋装面料双页、夏日果市三联画、葡萄汽水 TVC 与三条电商 UGC。">
+  <meta name="description" content="黄锡源的 AIGC 编导作品集，收录品牌与电商 TVC、AI 古装短剧、2D 与 3D 动画、仿真人 UGC 广告及平面设计。">
   <title>黄锡源 // AIGC Director</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2324192c'/%3E%3Cpath d='M20 17h8v12h8V17h8v30h-8V35h-8v12h-8z' fill='%23fbdbaf'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/v2/portrait.webp" type="image/webp" fetchpriority="high">
@@ -226,7 +226,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .film-notes p { padding: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.9; }
     .film-notes[open] p { animation: noteIn 350ms var(--ease) both; }
     .media-error { position: relative; z-index: 3; padding: 16px; font-size: 12px; line-height: 1.8; background: var(--surface); }
-    .media-error a { text-decoration: underline; text-underline-offset: 4px; }
     .ugc-section { margin-top: clamp(80px, 9vw, 135px); padding-top: 38px; border-top: 1px solid var(--line); }
 
     .ugc-intro { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 46px; }
@@ -448,8 +447,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     /* A failed script must never block native navigation or media controls. */
     html:not(.js) .filters { display: none; }
-    .original, .media-error button { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
-    .original { font-size: 12px; }
+    .media-error button { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
     .quality { font-size: 12px; line-height: 1.4; background: none; border: 0; color: var(--cream); margin: -10px 0; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
     .media-error { position: absolute; left: 0; right: 0; top: 0; padding: 9px 12px; text-align: center; background: #251b2df2; }
     .media-error button { font: inherit; border: 0; padding: 6px 12px; background: transparent; }
@@ -459,7 +457,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .site-dock, .film-teaser, .play-orbit { background: #1b1420da; }
       .hero-reveal-img { display: none; }
     }
-    /* The poster link works even without script. Only its explicit activation attaches a movie. */
+    /* Keep media inside the player and leave normal page selection untouched. */
+    .film-media, .film-media video, .film-play, .film-play img { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; }
+    .film-play { width:100%; height:100%; }
+    .film-index { max-width:100%; gap:9px; flex-wrap:wrap; font-size:12px; letter-spacing:.01em; line-height:1.55; }
+    .film-index .heading-font { font-size:10px; color:var(--muted); }
+    .film-kind { font-weight:500; }
+    .film-style { padding-left:10px; border-left:1px solid var(--line); color:var(--muted); }
+    @media (min-width:1025px) { .ugc-pair .film-description { min-height:3lh; } }
+    .film-description, .film-notes p { font-size:13px; line-height:1.85; text-wrap:pretty; }
+    .film-description { margin-top:16px; max-width:32em; }
+    .film-notes summary { font-size:12px; }
+    .film-spec { margin-top:18px; font-size:11px; gap:9px 16px; }
+    .film-notes { margin-top:20px; }
+    .teaser-kind { font:500 11px/1.3 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; letter-spacing:.02em; }
+    .index-meta { display:block; font-size:11px; margin-top:5px; line-height:1.6; color:var(--muted); text-wrap:pretty; }
+    html:not(.js) .film-play { pointer-events:none; }
+    @media (min-width:901px) and (max-width:1160px) {
+      .film-index { gap:7px; font-size:11px; }
+      .film-style { padding-left:8px; }
+    }
     .film-play:focus-visible, .still-link:focus-visible { outline-offset: -5px; }
     .film-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: -1; }
     .film--rain video { aspect-ratio: 848 / 480; }
@@ -727,7 +744,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h1 class="heading-font words-pull-up"><span>HUANG</span><span>XIYUAN</span></h1>
           <span class="hero-role heading-font fade-up-reveal" data-delay="0.35">AIGC DIRECTOR / VIDEO CREATOR</span>
           <p class="hero-name fade-up-reveal" data-delay="0.45">黄锡源 · AIGC 编导</p>
-          <p class="hero-description fade-up-reveal" data-delay="0.55">拍商品，也讲故事。<br>动画短片、商业影像与平面设计。</p>
+          <p class="hero-description fade-up-reveal" data-delay="0.55">品牌 TVC、AI 短剧与电商 UGC。<br>从仿真人影像到 2D、3D 动画。</p>
           <div class="icon-row fade-up-reveal" data-delay="0.65">
             <a class="icon-btn" href="#work" aria-label="浏览全部作品" title="观看作品"><svg aria-hidden="true"><use href="#i-play"/></svg></a>
             <a class="icon-btn" href="#about" aria-label="了解我的经历" title="关于我"><svg aria-hidden="true"><use href="#i-vision"/></svg></a>
@@ -740,7 +757,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <span class="teaser-time">00:37</span>
           </div>
           <div class="teaser-info">
-            <div class="teaser-top heading-font">FEATURED <span class="teaser-num">01 / 06</span></div>
+            <div class="teaser-top heading-font"><span class="teaser-kind">品牌 TVC 广告</span><span class="teaser-num">01 / 06</span></div>
             <h2 aria-live="polite" aria-atomic="true">DAY LIFT</h2>
             <div class="teaser-actions">
               <a class="pill-btn" href="#daylift-film" data-play="daylift-film"><svg aria-hidden="true"><use href="#i-play"/></svg>播放作品</a>
@@ -758,7 +775,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </nav>
       <section class="specs" aria-label="个人能力概览">
         <h2 class="heading-font words-pull-up">CREATIVE PROFILE</h2>
-        <div class="spec-row fade-up-reveal" data-delay="0.8"><span class="spec-label">创作方向</span><span class="spec-value">动画 / 广告 / 平面</span></div>
+        <div class="spec-row fade-up-reveal" data-delay="0.8"><span class="spec-label">创作方向</span><span class="spec-value">广告 / 短剧 / 动画 / 平面</span></div>
         <div class="spec-row fade-up-reveal" data-delay="0.9"><span class="spec-label">制作环节</span><span class="spec-value">脚本 · 分镜 · 生成 · 后期</span></div>
         <div class="spec-row fade-up-reveal" data-delay="1"><span class="spec-label">工作经历</span><span class="spec-value">5 年电商相关经验</span></div>
         <div class="spec-row fade-up-reveal" data-delay="1.1"><span class="spec-label">持续探索</span><span class="spec-value">AI 漫剧与剧情表达</span></div>
@@ -779,8 +796,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section id="work" class="section work" aria-labelledby="work-title">
       <div class="section-head">
         <div><h2 id="work-title" class="heading-font words-pull-up"><span>SELECTED</span><span>WORK.</span></h2><p class="section-lede fade-up-reveal" data-delay=".15">影像与平面作品</p></div>
-        <p class="section-intro fade-up-reveal">九支短片，三组平面。<br>从一罐气泡茶的夏天，到一场剑宗婚宴。</p>
+        <p class="section-intro fade-up-reveal">九支短片，三组平面。<br>从仿真人短剧到 3D 动画，看看镜头背后的设计。</p>
       </div>
+      <noscript><p>请开启 JavaScript 以在本页播放短片。作品介绍和设计思路可直接阅读。</p></noscript>
       <div class="work-tools">
         <div class="filters" role="group" aria-label="按作品类型筛选">
           <button class="filter" type="button" data-filter="all" aria-pressed="true">全部<small>12</small></button>
@@ -798,12 +816,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <article id="daylift" class="film film--featured film--storyboard" data-category="tvc" data-index-poster="assets/v7/daylift-mini-0.webp" aria-labelledby="daylift-title">
         <div class="storyboard-screen">
           <figure class="film-media media-reveal">
-            <video id="daylift-film" playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="DAY LIFT 气泡乌龙茶，品牌广告，37 秒" data-src="assets/v7/daylift.mp4" data-lite="assets/v7/daylift-lite.mp4" data-webm="assets/v7/compat/daylift.webm"></video>
-            <a class="film-play" data-play="daylift-film" href="assets/v7/daylift-lite.mp4" aria-label="播放DAY LIFT 气泡乌龙茶">
-              <img loading="lazy" decoding="async" src="assets/v7/daylift-0.webp" width="1120" height="630" alt="山路旁，焙香乌龙和柚子乌龙两罐茶并排立在敞篷车上">
+            <video id="daylift-film" controlslist="nodownload" draggable="false" playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="DAY LIFT 气泡乌龙茶，品牌 TVC 广告，仿真人公路片，37 秒" data-src="assets/v7/daylift.mp4" data-lite="assets/v7/daylift-lite.mp4" data-webm="assets/v7/compat/daylift.webm"></video>
+            <button type="button" class="film-play" data-play="daylift-film" aria-label="播放DAY LIFT 气泡乌龙茶">
+              <img draggable="false" loading="lazy" decoding="async" src="assets/v7/daylift-0.webp" width="1120" height="630" alt="山路旁，焙香乌龙和柚子乌龙两罐茶并排立在敞篷车上">
               <span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span>
-            </a>
-            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v7/daylift-lite.mp4" target="_blank" rel="noopener">直接打开</a></div>
+            </button>
+            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button></div>
           </figure>
           <div class="frames" hidden>
             <div class="frame-head"><span>分镜预览</span><span class="frame-caption" aria-live="polite">封面　DAY LIFT 气泡乌龙茶</span></div>
@@ -817,32 +835,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
         </div>
         <div class="film-body fade-up-reveal">
-          <span class="film-index heading-font">01 / TVC</span>
+          <span class="film-index"><span class="heading-font">01</span> <span class="film-kind">品牌 TVC 广告</span> <span class="film-style">仿真人公路片</span></span>
           <h3 class="film-title heading-font" id="daylift-title">DAY LIFT</h3>
           <p class="film-subtitle">DAY LIFT 气泡乌龙茶</p>
-          <p class="film-description">她还没睡醒，他在书桌前卡了壳。一罐茶滑过桌面，冰块撞响，下一秒，风已经吹进了敞篷车。</p>
-          <div class="film-spec"><span>00:37</span><span>16:9</span><span>TVC</span><a class="original" href="assets/v7/daylift.mp4" download="DAY LIFT 气泡乌龙茶.mp4">下载短片 ↓</a></div>
-          <details class="film-notes"><summary>影像笔记</summary><p>早晨的街道和深夜的书桌交替出现。用罐身滑动的声音接住切镜，再从杯里的气泡切到开阔的公路。</p></details>
+          <p class="film-description">清晨，她困得睁不开眼。深夜，他对着笔记本发呆。两罐气泡乌龙茶把他们带上了同一条公路。敞篷车一开，风也吹散了倦意。</p>
+          <div class="film-spec"><span>00:37</span><span>16:9</span><span>双人篇</span></div>
+          <details class="film-notes"><summary>设计思路 · 用声音带动转场</summary><p>通勤和夜读两条线交叉剪辑，分别对应柚子和焙香两种口味。用罐底擦过桌面的声音带动切镜，再放大冰块碰撞和气泡破裂的细响。最后从杯中微距切到公路远景，让喝下第一口的畅快有了空间感。</p></details>
         </div>
       </article>
 
       <article id="drama" class="film film--drama film--storyboard" data-category="drama" data-index-poster="assets/v7/drama-mini-0.webp" aria-labelledby="drama-title">
         <div class="storyboard-screen">
           <figure class="film-media media-reveal">
-            <video id="drama-film" playsinline webkit-playsinline preload="none" width="720" height="1280" aria-label="夫君，成全你，古装短剧，45 秒" data-src="assets/v7/drama.mp4" data-lite="assets/v7/drama-lite.mp4" data-webm="assets/v7/compat/drama.webm"></video>
-            <a class="film-play" data-play="drama-film" href="assets/v7/drama-lite.mp4" aria-label="播放夫君，成全你">
-              <img loading="lazy" decoding="async" src="assets/v7/drama-0.webp" width="540" height="960" alt="大婚当晚，苏晚身着红色嫁衣，垂眼微笑">
+            <video id="drama-film" controlslist="nodownload" draggable="false" playsinline webkit-playsinline preload="none" width="720" height="1280" aria-label="夫君，成全你，古装 AI 短剧，仿真人仙侠，45 秒" data-src="assets/v7/drama.mp4" data-lite="assets/v7/drama-lite.mp4" data-webm="assets/v7/compat/drama.webm"></video>
+            <button type="button" class="film-play" data-play="drama-film" aria-label="播放夫君，成全你">
+              <img draggable="false" loading="lazy" decoding="async" src="assets/v7/drama-0.webp" width="540" height="960" alt="大婚当晚，苏晚身着红色嫁衣，垂眼微笑">
               <span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span>
-            </a>
-            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v7/drama-lite.mp4" target="_blank" rel="noopener">直接打开</a></div>
+            </button>
+            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button></div>
           </figure>
         </div>
         <div class="film-body fade-up-reveal">
-          <span class="film-index heading-font">02 / DRAMA</span>
+          <span class="film-index"><span class="heading-font">02</span> <span class="film-kind">古装 AI 短剧</span> <span class="film-style">仿真人仙侠</span></span>
           <h3 class="film-title heading-font" id="drama-title">A VOW IN RED</h3>
           <p class="film-subtitle">夫君，成全你</p>
-          <p class="film-description">大婚当夜，苏晚提着裙摆走进竹林。隔着几片竹叶，她终于听懂了剑宗掌门为什么要娶她。</p>
-          <div class="film-spec"><span>00:45</span><span>9:16</span><span>中文字幕</span><a class="original" href="assets/v7/drama.mp4" download="夫君，成全你.mp4">下载短片 ↓</a></div>
+          <p class="film-description">大婚当夜，苏晚在竹林里听见了夫君的秘密。片头和片尾都是一袭红嫁衣，初见时的羞怯，到了最后只剩下冷静。</p>
+          <div class="film-spec"><span>00:45</span><span>9:16</span><span>中文字幕</span></div>
           <div class="frames" hidden>
             <div class="frame-head"><span>分镜预览</span><span class="frame-caption" aria-live="polite">封面　夫君，成全你</span></div>
             <div class="shot-strip" role="group" aria-label="预览五个镜头，播放时可跳转">
@@ -853,19 +871,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <button type="button" data-time="42.2" data-title="红帐对峙" data-frame="assets/v7/drama-5.webp" aria-label="第 5 个镜头，红帐对峙" aria-pressed="false"><img loading="lazy" decoding="async" fetchpriority="low" width="150" height="267" src="assets/v7/drama-mini-5.webp" alt=""><span>00:42</span></button>
             </div>
           </div>
-          <details class="film-notes"><summary>影像笔记</summary><p>喜堂用暖红，竹林用冷青。再回到红帐里，同一张脸已经换了神情。镜头先落到她的袖口，再让观众看清她的决定。</p></details>
+          <details class="film-notes"><summary>设计思路 · 让眼神先于台词</summary><p>竖屏里，苏晚的脸占据画面中央。先用喜堂的暖红衬出笑意，再切到冷青色的竹林，让枝叶挡住一部分视线。重回红帐后，先给握刀的手一个特写，再切回她的眼神，把悬念留到最后一句。</p></details>
         </div>
       </article>
 
       <article id="sweetest-battle" class="film film--featured film--storyboard film--battle" data-category="animation" data-index-poster="assets/v5/mini-02.webp" aria-labelledby="battle-title">
         <div class="storyboard-screen">
           <figure class="film-media media-reveal">
-            <video id="battle-film" playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="最甜的一战，动画复刻短片，英语原声，中文字幕，20 秒" data-src="assets/v5/sweetest-battle-zh.mp4" data-lite="assets/v6/battle.mp4" data-webm="assets/v7/compat/battle.webm"></video>
-            <a class="film-play" data-play="battle-film" href="assets/v6/battle.mp4" aria-label="播放最甜的一战">
-              <img loading="lazy" decoding="async" src="assets/v5/battle-01.webp" width="1024" height="576" alt="石殿里，白发战士肩扛巨锤，身后的石巨人高高举起拳头">
+            <video id="battle-film" controlslist="nodownload" draggable="false" playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="最甜的一战，AI 动画复刻，3D 奇幻喜剧，20 秒" data-src="assets/v5/sweetest-battle-zh.mp4" data-lite="assets/v6/battle.mp4" data-webm="assets/v7/compat/battle.webm"></video>
+            <button type="button" class="film-play" data-play="battle-film" aria-label="播放最甜的一战">
+              <img draggable="false" loading="lazy" decoding="async" src="assets/v5/battle-01.webp" width="1024" height="576" alt="石殿里，白发战士肩扛巨锤，身后的石巨人高高举起拳头">
               <span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span>
-            </a>
-            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/battle.mp4" target="_blank" rel="noopener">直接打开</a></div>
+            </button>
+            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button></div>
           </figure>
           <div class="frames" hidden>
             <div class="frame-head"><span>分镜预览</span><span class="frame-caption" aria-live="polite">01　石殿迎战</span></div>
@@ -879,24 +897,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
         </div>
         <div class="film-body fade-up-reveal">
-          <span class="film-index heading-font">03 / ANIMATION</span>
+          <span class="film-index"><span class="heading-font">03</span> <span class="film-kind">AI 动画复刻</span> <span class="film-style">3D 奇幻喜剧</span></span>
           <h3 class="film-title heading-font" id="battle-title">THE SWEETEST<br> BATTLE</h3>
           <p class="film-subtitle">最甜的一战</p>
-          <p class="film-description">“再甜一点。”石巨人的拳头还悬在半空，手里的战锤却变成了棉花糖。她伸手戳了戳，抬头看向镜头。</p>
-          <div class="film-spec"><span>00:20</span><span>复刻练习</span><span>中文字幕</span><a class="original" href="assets/v5/sweetest-battle-zh.mp4" download="最甜的一战-中文字幕.mp4">下载短片 ↓</a></div>
-          <details class="film-notes"><summary>影像笔记</summary><p>先让画外音说完，再让画面跟着变。锤头凹下去的半秒，留给她那句“你认真的？”最后才把镜头拉远，揭开这场战斗的秘密。</p><p>画面用即梦 HappyWan 复刻，重新剪辑并加上中文字幕。参考素材和原声来自 ivy 的 <a href="https://app.pixverse.ai/feed/440718197625068" target="_blank" rel="noopener noreferrer">《The Sweetest Battle》</a>。</p></details>
+          <p class="film-description">石巨人一拳砸来，战士手里的重锤却变成了棉花糖。她伸手戳了一下。这个小小的停顿，把一场恶战变成了喜剧。</p>
+          <div class="film-spec"><span>00:20</span><span>16:9</span><span>英语原声 · 中文字幕</span></div>
+          <details class="film-notes"><summary>设计思路 · 从硬石到软糖</summary><p>开场用仰拍和冷蓝色石殿突出巨人的压迫感。随着画外音一次次改口，石头换成糖霜，冷蓝转成粉白。最后才拉远镜头，让观众看清整座城堡的大小。</p><p>画面用即梦 HappyWan 复刻，重新剪辑并加上中文字幕。参考素材和原声来自 ivy 的 <a href="https://app.pixverse.ai/feed/440718197625068" target="_blank" rel="noopener noreferrer">《The Sweetest Battle》</a>。</p></details>
         </div>
       </article>
 
       <article id="cat-solo" data-index-poster="assets/v4/thumb-05.webp" class="film film--featured film--storyboard" data-category="animation" aria-labelledby="cat-title">
         <div class="storyboard-screen">
           <figure class="film-media media-reveal">
-            <video id="cat-film" playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="猫咪独舞，原声动画短片，12 秒" data-src="assets/v4/cat-solo.mp4" data-lite="assets/v6/cat.mp4" data-webm="assets/v7/compat/cat.webm"></video>
-            <a class="film-play" data-play="cat-film" href="assets/v6/cat.mp4" aria-label="播放猫咪独舞">
-              <img loading="lazy" decoding="async" src="assets/v4/solo-01.webp" width="1024" height="576" alt="草地上，戴着蓝帽子的长毛猫朝镜头抬起前爪">
+            <video id="cat-film" controlslist="nodownload" draggable="false" playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="猫咪独舞，AI 萌宠短片，写实拟人，12 秒" data-src="assets/v4/cat-solo.mp4" data-lite="assets/v6/cat.mp4" data-webm="assets/v7/compat/cat.webm"></video>
+            <button type="button" class="film-play" data-play="cat-film" aria-label="播放猫咪独舞">
+              <img draggable="false" loading="lazy" decoding="async" src="assets/v4/solo-01.webp" width="1024" height="576" alt="草地上，戴着蓝帽子的长毛猫朝镜头抬起前爪">
               <span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span>
-            </a>
-            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/cat.mp4" target="_blank" rel="noopener">直接打开</a></div>
+            </button>
+            <div class="media-error" role="status" hidden><span></span><button type="button">重试</button></div>
           </figure>
           <div class="frames" hidden>
             <div class="frame-head"><span>分镜预览</span><span class="frame-caption" aria-live="polite">01　抬爪起拍</span></div>
@@ -910,28 +928,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
         </div>
         <div class="film-body fade-up-reveal">
-          <span class="film-index heading-font">04 / ANIMATION</span>
+          <span class="film-index"><span class="heading-font">04</span> <span class="film-kind">AI 萌宠短片</span> <span class="film-style">写实拟人</span></span>
           <h3 class="film-title heading-font" id="cat-title">CAT SOLO</h3>
           <p class="film-subtitle">猫咪独舞</p>
-          <p class="film-description">一顶小蓝帽，一块草地，十二秒的独舞。猫爪贴上镜头，画面拉远，尾巴也跟着节拍摇摆起来。</p>
-          <div class="film-spec"><span>00:12</span><span>720P</span><span class="sound-label"><i aria-hidden="true"></i>原声</span><a class="original" href="assets/v4/cat-solo.mp4" download="猫咪独舞.mp4">下载短片 ↓</a></div>
-          <details class="film-notes"><summary>影像笔记</summary><p>前几个节拍用近景放大肉垫扑向镜头的瞬间。等舞步展开，镜头退到全身，留出腾空、转身和落地的空间。</p></details>
+          <p class="film-description">戴蓝帽的小猫把爪子伸到镜头前，接着在草地上跳了一段独舞。毛发被逆光照得蓬松，舞步却一本正经，笑点就藏在这份反差里。</p>
+          <div class="film-spec"><span>00:12</span><span>16:9</span><span class="sound-label"><i aria-hidden="true"></i>原声</span></div>
+          <details class="film-notes"><summary>设计思路 · 跟着猫爪走</summary><p>把视点放低，先让扑来的肉垫几乎填满画面。等节拍展开，再退到全身景，给转身、腾空和落地留足空间。尾巴慢半拍甩回来，动作就多了一点俏皮。</p></details>
         </div>
       </article>
 
       <article class="film film--featured film--rain" data-category="animation" aria-labelledby="rain-title">
         <figure class="film-media media-reveal">
-          <video id="rain-film" playsinline webkit-playsinline preload="none" width="848" height="480" aria-label="雨中对决，动画短片，30 秒" data-src="assets/v3/rain.mp4" data-lite="assets/v6/rain.mp4" data-webm="assets/v7/compat/rain.webm"></video>
-          <a class="film-play" data-play="rain-film" href="assets/v6/rain.mp4" aria-label="播放雨中对决"><img loading="lazy" decoding="async" src="assets/v3/rain-poster.jpg" width="848" height="480" alt="红衣人在冷雨中挥拳击中面具"><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-          <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/rain.mp4" target="_blank" rel="noopener">直接打开</a></div>
+          <video id="rain-film" controlslist="nodownload" draggable="false" playsinline webkit-playsinline preload="none" width="848" height="480" aria-label="雨中对决，AI 动作短片，2D 日系动画，30 秒" data-src="assets/v3/rain.mp4" data-lite="assets/v6/rain.mp4" data-webm="assets/v7/compat/rain.webm"></video>
+          <button type="button" class="film-play" data-play="rain-film" aria-label="播放雨中对决"><img draggable="false" loading="lazy" decoding="async" src="assets/v3/rain-poster.jpg" width="848" height="480" alt="红衣人在冷雨中挥拳击中面具"><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></button>
+          <div class="media-error" role="status" hidden><span></span><button type="button">重试</button></div>
         </figure>
         <div class="film-body fade-up-reveal">
-          <span class="film-index heading-font">05 / ANIMATION</span>
+          <span class="film-index"><span class="heading-font">05</span> <span class="film-kind">AI 动作短片</span> <span class="film-style">2D 日系动画</span></span>
           <h3 class="film-title heading-font" id="rain-title">RED <br>RAIN</h3>
           <p class="film-subtitle">雨中对决</p>
-          <p class="film-description">暴雨淹没了脚步声。红衣人从积水中抬起头，穿过一重重鸟居，迎向戴着面具的对手。</p>
-          <div class="film-spec"><span>00:30</span><span>动作短片</span><a class="original" download="雨中对决.mp4" href="assets/v3/rain.mp4">下载短片 ↓</a></div>
-          <details class="film-notes"><summary>影像笔记</summary><p>青灰色的雨幕里，一抹红标出人物的位置。远景拉开两人的距离，近景切到眼神和拳头，最后一击停在面具碎裂的瞬间。</p></details>
+          <p class="film-description">红衣人踏过积水，迎面撞上戴面具的对手。雨幕压住了整片山林的颜色，只有拳锋上的红光在出招时突然炸开。</p>
+          <div class="film-spec"><span>00:30</span><span>横屏</span><span>动作设计</span></div>
+          <details class="film-notes"><summary>设计思路 · 用色彩引导视线</summary><p>远景里用一抹红衣标出主角的位置，切到近景，红光顺着挥拳的方向划过雨幕。出拳前收紧到眼神，击中时切到面具碎裂的细节，把蓄力和爆发分成两拍。</p></details>
         </div>
       </article>
 
@@ -946,10 +964,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <span class="enlarge"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
           <div class="still-caption">
-            <span class="film-index heading-font">06 / CAMPAIGN</span>
+            <span class="film-index"><span class="heading-font">06</span> <span class="film-kind">美妆主视觉</span> <span class="film-style">海滨商业摄影</span></span>
             <h3 class="heading-font">SOLI SUN MILK</h3>
             <p class="soli-name">防晒乳 · 夏日主视觉</p>
-            <p>阳光黄、海水蓝和冲浪板上的一抹橙，从手持产品的近景，一直延伸到手机上的竖版画面。</p>
+            <p>把黄色瓶身推到镜头最前面，用海水蓝衬出包装上的橙色日轮。同一组配色从人物主视觉延伸到手机竖图，换了尺寸也保留海边的明快感。</p>
             <div class="detail-picks" role="group" aria-label="放大查看设计细节" hidden>
               <button type="button" data-x=".16" data-y=".46">产品包装</button>
               <button type="button" data-x=".80" data-y=".75">手机画面</button>
@@ -966,8 +984,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M4 14v6h6M20 4l-7 7M4 20l7-7"/></svg></span>
             </a>
             <div class="still-caption">
-              <span class="film-index heading-font">07 / FASHION</span>
-              <h3>苔绿与莓紫</h3><p>秋装面料双页 · 把灯芯绒、绞花针织与人字纹布样叠在试装照旁，让秋装的配色和触感落在同一张纸上。</p>
+              <span class="film-index"><span class="heading-font">07</span> <span class="film-kind">时装画册</span> <span class="film-style">面料手账拼贴</span></span>
+              <h3>苔绿与莓紫</h3><p>一页苔绿，一页莓紫。把灯芯绒、绞花针织和人字纹布样叠在试装照旁，借布边的阴影和手写标注，让人隔着纸面也能想象秋装的厚度。</p>
             </div>
           </article>
           <article class="still" data-category="still">
@@ -979,8 +997,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="enlarge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M4 14v6h6M20 4l-7 7M4 20l7-7"/></svg></span>
             </a>
             <div class="still-caption">
-              <span class="film-index heading-font">08 / COLLAGE</span>
-              <h3>夏日果市</h3><p>手撕纸三联画 · 樱桃、橙子和青提分占三幅。撕开的纸边露出一角餐桌，蓝色条纹把三段午后日光连在一起。</p>
+              <span class="film-index"><span class="heading-font">08</span> <span class="film-kind">系列海报</span> <span class="film-style">水彩撕纸拼贴</span></span>
+              <h3>夏日果市</h3><p>樱桃、橙子和青提各占一幅。用不规则的撕口露出真实质感的水果，让水彩笔触和桌布条纹接在一起，像翻开一本夏日旅行手账。</p>
             </div>
           </article>
         </div>
@@ -988,52 +1006,52 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       <article class="film film--featured film--commercial" data-category="tvc" aria-labelledby="tvc-title">
         <figure class="film-media media-reveal">
-          <video id="tvc-film" width="1920" height="1080" aria-label="葡萄汽水 TVC，约 15 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/tvc-soda-hd-720.mp4" data-lite="assets/v6/tvc.mp4" data-webm="assets/v7/compat/tvc.webm"></video>
-              <a class="film-play" data-play="tvc-film" aria-label="观看 TVC" href="assets/v6/tvc.mp4"><img loading="lazy" decoding="async" width="1920" height="1080" src="assets/v2/poster-tvc-hd.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-          <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/tvc.mp4" target="_blank" rel="noopener">直接打开</a></div>
+          <video id="tvc-film" controlslist="nodownload" draggable="false" width="1920" height="1080" aria-label="葡萄汽水的开罐时刻，电商 TVC 广告，3D 产品动效，15 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/tvc-soda-hd-720.mp4" data-lite="assets/v6/tvc.mp4" data-webm="assets/v7/compat/tvc.webm"></video>
+              <button type="button" class="film-play" data-play="tvc-film" aria-label="播放葡萄汽水的开罐时刻"><img draggable="false" loading="lazy" decoding="async" width="1920" height="1080" src="assets/v2/poster-tvc-hd.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></button>
+          <div class="media-error" role="status" hidden><span></span><button type="button">重试</button></div>
         </figure>
         <div class="film-body fade-up-reveal" data-delay=".12">
-          <span class="film-index heading-font">09 / TVC</span>
+          <span class="film-index"><span class="heading-font">09</span> <span class="film-kind">电商 TVC 广告</span> <span class="film-style">3D 产品动效</span></span>
           <h3 class="film-title heading-font" id="tvc-title">GRAPE<br>IN MOTION</h3>
           <p class="film-subtitle">葡萄汽水的开罐时刻</p>
-          <p class="film-description">开罐的瞬间、翻涌的气泡和倒入杯中的紫色汽水，组成这支 15 秒广告。橙紫对比与连续运动，带出饮品的清爽印象。</p>
-          <div class="film-spec"><span>00:15</span><span>720P</span><span>16:9</span><span>饮品广告</span><a class="original" target="_blank" rel="noopener" href="assets/tvc-soda-hd.mp4">1080P 原片 ↗</a></div>
-          <details class="film-notes"><summary>影像笔记</summary><p>开罐特写交代动作，旋涡与倒液镜头延续视觉节奏，最后以包装近景收束。统一橙紫色彩，让产品在快速切换中仍然清楚可辨。</p></details>
+          <p class="film-description">镜头贴近冰凉的罐壁，从一颗凝珠切到满杯翻涌的气泡。橙紫两色在画面里打着旋，带出葡萄汽水的冰爽和活力。</p>
+          <div class="film-spec"><span>00:15</span><span>16:9</span><span>饮品展示</span></div>
+          <details class="film-notes"><summary>设计思路 · 让圆形串起镜头</summary><p>从罐壁上的凝珠、杯口的气泡，到包装背后的同心圆，圆形从小到大反复出现。收尾时让罐身停在色环中心，把视线带回正面的葡萄图案和品名。</p></details>
         </div>
       </article>
 
       <div class="ugc-section" id="ugc-collection">
-        <div class="ugc-intro"><h3>在日常场景里，把商品讲明白。</h3><p>UGC / 穿搭与生活方式</p></div>
+        <div class="ugc-intro"><h3>仿真人 UGC 广告</h3><p>居家试穿 · 生活分享 · 双语口播</p></div>
         <div class="ugc-pair">
           <article class="film" data-category="ugc" aria-labelledby="ugc-01-title" style="--film-width:420px; --film-ratio:834 / 1112; --film-aspect:.75">
             <figure class="film-media media-reveal">
-              <video id="ugc-01-film" width="834" height="1112" aria-label="条纹裙日常穿搭 UGC，约 15 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/ugc-01-720.mp4" data-lite="assets/v6/ugc-01.mp4" data-webm="assets/v7/compat/ugc-01.webm"></video>
-              <a class="film-play" data-play="ugc-01-film" aria-label="观看穿搭 UGC" href="assets/v6/ugc-01.mp4"><img loading="lazy" decoding="async" width="834" height="1112" src="assets/v2/poster-ugc-01.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/ugc-01.mp4" target="_blank" rel="noopener">直接打开</a></div>
+              <video id="ugc-01-film" controlslist="nodownload" draggable="false" width="834" height="1112" aria-label="条纹短裙的日常搭配，穿搭 UGC 广告，仿真人居家试穿，15 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/ugc-01-720.mp4" data-lite="assets/v6/ugc-01.mp4" data-webm="assets/v7/compat/ugc-01.webm"></video>
+              <button type="button" class="film-play" data-play="ugc-01-film" aria-label="播放条纹短裙的日常搭配"><img draggable="false" loading="lazy" decoding="async" width="834" height="1112" src="assets/v2/poster-ugc-01.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></button>
+              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button></div>
             </figure>
-            <div class="film-body fade-up-reveal" data-delay=".12"><span class="film-index heading-font">10 / UGC</span><h3 class="film-title heading-font" id="ugc-01-title">STRIPES, STYLED.</h3><p class="film-subtitle">条纹短裙的日常搭配</p><p class="film-description">黑色上衣与条纹短裙，通过试穿和走动展示上身效果。黄色丝袜和墨镜的加入，为同一套穿搭带来新的变化。</p><div class="film-spec"><span>00:15</span><span>3:4</span><span>服装试穿</span><a class="original" target="_blank" rel="noopener" href="assets/ugc-01.mp4">原片 ↗</a></div><details class="film-notes"><summary>影像笔记</summary><p>从完整穿搭到近距离展示，用走动补充版型和整体比例。保持同一套基础搭配，让配饰变化成为清楚的观看线索。</p></details></div>
+            <div class="film-body fade-up-reveal" data-delay=".12"><span class="film-index"><span class="heading-font">10</span> <span class="film-kind">穿搭 UGC 广告</span> <span class="film-style">仿真人居家试穿</span></span><h3 class="film-title heading-font" id="ugc-01-title">STRIPES, STYLED.</h3><p class="film-subtitle">条纹短裙的日常搭配</p><p class="film-description">先把条纹短裙举到镜头前，下一秒就穿上身。等她退后几步，黄色墨镜和亮黄连裤袜一起入画，黑白基础款也有了俏皮劲。</p><div class="film-spec"><span>00:15</span><span>3:4</span><span>服饰搭配</span></div><details class="film-notes"><summary>设计思路 · 同机位换装</summary><p>固定房间里的机位，让手里的短裙和上身后的条纹在相近位置衔接。近景交代腰线，走远再看裙长和全身比例，观众能直接对照单品和搭配效果。</p></details></div>
           </article>
           <article class="film" data-category="ugc" aria-labelledby="ugc-02-title" style="--film-width:315px; --film-ratio:9 / 16; --film-aspect:.5625">
             <figure class="film-media media-reveal">
-              <video id="ugc-02-film" width="1080" height="1920" aria-label="帆布包生活分享 UGC，约 30 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/ugc-02-720.mp4" data-lite="assets/v6/ugc-02.mp4" data-webm="assets/v7/compat/ugc-02.webm"></video>
-              <a class="film-play" data-play="ugc-02-film" aria-label="观看帆布包 UGC" href="assets/v6/ugc-02.mp4"><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/v2/poster-ugc-02.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/ugc-02.mp4" target="_blank" rel="noopener">直接打开</a></div>
+              <video id="ugc-02-film" controlslist="nodownload" draggable="false" width="1080" height="1920" aria-label="日常随身的帆布托特包，种草 UGC 广告，仿真人生活记录，30 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/ugc-02-720.mp4" data-lite="assets/v6/ugc-02.mp4" data-webm="assets/v7/compat/ugc-02.webm"></video>
+              <button type="button" class="film-play" data-play="ugc-02-film" aria-label="播放日常随身的帆布托特包"><img draggable="false" loading="lazy" decoding="async" width="1080" height="1920" src="assets/v2/poster-ugc-02.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></button>
+              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button></div>
             </figure>
-            <div class="film-body fade-up-reveal" data-delay=".12"><span class="film-index heading-font">11 / UGC</span><h3 class="film-title heading-font" id="ugc-02-title">SMALL JOYS.</h3><p class="film-subtitle">日常随身的帆布托特包</p><p class="film-description">从黑猫与书本图案的近景，到肩背、装物和挂放，这段居家分享让一只帆布包的样子和用法都清楚可见。</p><div class="film-spec"><span>00:30</span><span>9:16</span><span>生活方式口播</span><a class="original" target="_blank" rel="noopener" href="assets/ugc-02.mp4">原片 ↗</a></div><details class="film-notes"><summary>影像笔记</summary><p>把人物口播与产品细节交替安排，用具体动作补充说明。暖光和舒缓节奏贯穿整段，让展示更接近日常分享的语气。</p></details></div>
+            <div class="film-body fade-up-reveal" data-delay=".12"><span class="film-index"><span class="heading-font">11</span> <span class="film-kind">种草 UGC 广告</span> <span class="film-style">仿真人生活记录</span></span><h3 class="film-title heading-font" id="ugc-02-title">SMALL JOYS.</h3><p class="film-subtitle">日常随身的帆布托特包</p><p class="film-description">一本书能不能轻松放进这只帆布包？镜头从自拍切到手边，跟着她装书、肩背，再把包挂回门边。暖暖的窗光让分享像朋友间的闲聊。</p><div class="film-spec"><span>00:30</span><span>9:16</span><span>生活方式口播</span></div><details class="film-notes"><summary>设计思路 · 用实物说明容量</summary><p>俯拍时让手、书和袋口同时入画，给大小一个直观的参照。再切回人物肩背的中景，交代包底落在身上的位置。黑猫和书本的印花在几个场景里反复露出，留下记忆点。</p></details></div>
           </article>
           <article class="film" data-category="ugc" aria-labelledby="ugc-03-title" style="--film-width:315px; --film-ratio:9 / 16; --film-aspect:.5625">
             <figure class="film-media media-reveal">
-              <video id="ugc-03-film" width="720" height="1280" aria-label="白色系带上衣试穿 UGC，约 10 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/ugc-03-720.mp4" data-lite="assets/v6/ugc-03.mp4" data-webm="assets/v7/compat/ugc-03.webm"></video>
-              <a class="film-play" data-play="ugc-03-film" aria-label="观看上衣试穿 UGC" href="assets/v6/ugc-03.mp4"><img loading="lazy" decoding="async" width="720" height="1280" src="assets/v2/poster-ugc-03.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></a>
-              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button><a href="assets/v6/ugc-03.mp4" target="_blank" rel="noopener">直接打开</a></div>
+              <video id="ugc-03-film" controlslist="nodownload" draggable="false" width="720" height="1280" aria-label="白色系带上衣试穿，服饰 UGC 广告，仿真人双语口播，10 秒" playsinline webkit-playsinline preload="none" data-src="assets/v2/ugc-03-720.mp4" data-lite="assets/v6/ugc-03.mp4" data-webm="assets/v7/compat/ugc-03.webm"></video>
+              <button type="button" class="film-play" data-play="ugc-03-film" aria-label="播放白色系带上衣试穿"><img draggable="false" loading="lazy" decoding="async" width="720" height="1280" src="assets/v2/poster-ugc-03.jpg" alt=""><span class="play-orbit"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="play-label">PLAY FILM</span></button>
+              <div class="media-error" role="status" hidden><span></span><button type="button">重试</button></div>
             </figure>
             <div class="film-body fade-up-reveal" data-delay=".12">
-              <span class="film-index heading-font">12 / UGC</span>
+              <span class="film-index"><span class="heading-font">12</span> <span class="film-kind">服饰 UGC 广告</span> <span class="film-style">仿真人双语口播</span></span>
               <h3 class="film-title heading-font" id="ugc-03-title">SOFT DETAILS.</h3>
               <p class="film-subtitle">白色系带上衣试穿</p>
-              <p class="film-description">走近镜头，展示方领、前襟系带与荷叶边，再回到牛仔短裤的整体搭配。用一段简短的试穿分享，呈现衣服的细节和上身效果。</p>
-              <div class="film-spec"><span>00:10</span><span>9:16</span><span>双语试穿分享</span><a class="original" target="_blank" rel="noopener" href="assets/ugc-03.mp4">原片 ↗</a></div>
-              <details class="film-notes"><summary>影像笔记</summary><p>从整体到近景，再回到完整搭配，形成清楚的观看顺序。中英双语字幕补充人物的穿着感受，口播与画面共同完成商品介绍。</p></details>
+              <p class="film-description">模特走近镜头，指尖轻轻带过方领和系带，再退回去露出上衣与牛仔短裤的搭配。十秒里，既看得到荷叶边的轻盈，也看得清衣长。</p>
+              <div class="film-spec"><span>00:10</span><span>9:16</span><span>中英双语</span></div>
+              <details class="film-notes"><summary>设计思路 · 用走位切换景别</summary><p>让模特靠近和后退，自然完成从全身到局部的变化。手指触到系带时，把领口留在画面中心。退回中景后，双语字幕给出身高和体重，方便观众对照上身效果。</p></details>
             </div>
           </article>
         </div>
@@ -1042,7 +1060,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="about-layout">
-        <div><h2 id="about-title" class="heading-font words-pull-up"><span>BEHIND</span><span>THE FRAMES.</span></h2><p class="section-lede fade-up-reveal" data-delay=".15">从电商运营，到广告影像。</p><p class="about-copy fade-up-reveal">我是黄锡源，从亚马逊运营转向电商视觉设计，现在专注于 AIGC 广告的创意与制作。<br><br>这些经历让我能从商品和受众出发，完成脚本分镜、画面生成和视听后期。我关注产品在不同镜头里的还原度，也在意节奏、声音和观看感受。目前正在探索 AI 漫剧，尝试把制作经验用到人物和故事里。</p><a class="text-link" href="assets/resume.pdf" download="黄锡源_AIGC设计师简历_两页版.pdf">下载完整简历<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div><h2 id="about-title" class="heading-font words-pull-up"><span>BEHIND</span><span>THE FRAMES.</span></h2><p class="section-lede fade-up-reveal" data-delay=".15">从电商运营，到广告影像。</p><p class="about-copy fade-up-reveal">我是黄锡源，从亚马逊运营转向电商视觉设计，现在专注于 AIGC 广告的创意与制作。<br><br>这些经历让我能从商品和受众出发，完成脚本分镜、画面生成和视听后期。我关注产品在不同镜头里的还原度，也在意节奏、声音和观看感受。做 AI 短剧时，我会先把人物关系和情绪转折写进分镜，再决定镜头该离角色多近。</p><a class="text-link" href="assets/resume.pdf" download="黄锡源_AIGC设计师简历_两页版.pdf">下载完整简历<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         <div class="experience">
           <div class="experience-row fade-up-reveal"><span class="experience-time">2025.08 → 2026.11</span><div><h3>赛维时代科技股份有限公司</h3><p class="experience-role">AIGC 设计师 / 制作师</p><p class="experience-description">围绕商品卖点完成脚本与分镜，整理视觉素材，处理 AI 画面的还原度和一致性，衔接剪辑、调色、声音及多版本交付。</p></div></div>
           <div class="experience-row fade-up-reveal"><span class="experience-time">2023.03 → 2025.08</span><div><h3>深圳市新即刻跨境电商有限公司</h3><p class="experience-role">AI 设计师</p><p class="experience-description">拍摄和剪辑信息流广告短视频，用 AI 生成广告配图与场景图，负责开箱视频和商品展示视频的分镜、实拍与后期制作。</p></div></div>
@@ -1273,8 +1291,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         // Probe locally. A capability check never opens the media URL.
         const mp4 = !!video.canPlayType('video/mp4; codecs="avc1.64001f, mp4a.40.2"');
         const webm = !!video.canPlayType('video/webm; codecs="vp9, opus"');
-        const direct = notice.querySelector('a');
-        if (!mp4 && webm) direct.href = video.dataset.webm;
+        // Disable the media save menu only over the movie and its poster.
+        const screen = video.closest('.film-media');
+        screen.addEventListener('contextmenu', event => event.preventDefault());
+        screen.addEventListener('dragstart', event => event.preventDefault());
+        // Source files can play locally. The deployment only ships named playback variants.
+        function playbackURL(variant) {
+          if (video.dataset[variant]) return video.dataset[variant];
+          const suffix = {src: '.mp4', lite: '-lite.mp4', webm: '.webm'};
+          return 'playback/' + video.id.slice(0, -5) + suffix[variant];
+        }
         let mode, timer, request, blobURL;
         let position = 0;
         let attempt = 0;
@@ -1344,7 +1370,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if (mode === 'src' || performance.now() - lastProgress >= 7500) {
               recover();
             } else {
-              message('正在缓冲，可以直接打开视频');
+              message('正在缓冲，请稍候');
               watchBuffer();
             }
           }, mode === 'src' ? (repeated ? 900 : 3500) : 8000);
@@ -1383,17 +1409,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           busy('加载中…');
           quality.hidden = mode === 'webm';
           if (mode === 'webm') {
-            direct.href = video.dataset.webm;
             announce('正在使用兼容版');
           }
           quality.textContent = mode === 'src' ? '切换流畅版' : '切换清晰版';
-          if (mode !== 'file') return setSource(video.dataset[mode]);
+          if (mode !== 'file') return setSource(playbackURL(mode));
 
           // Some connections fail Range requests. Fetch the small MP4 once as
           // a regular GET, with visible progress and a bounded lifetime.
           busy('正在重新加载…');
           const xhr = request = new XMLHttpRequest();
-          xhr.open('GET', video.dataset.lite);
+          xhr.open('GET', playbackURL('lite'));
+          xhr.setRequestHeader('X-Portfolio-Playback', '1');
           xhr.responseType = 'blob';
           xhr.timeout = 35000;
           xhr.onprogress = event => {
@@ -1453,7 +1479,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         quality.addEventListener('click', () => load(mode === 'src' ? 'lite' : 'src'));
       });
       document.querySelectorAll('[data-play]').forEach(button => button.addEventListener('click', event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        if (button.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey)) return;
         event.preventDefault();
         if (button.closest('.hero')) setFilter('all', false);
         const video = document.getElementById(button.dataset.play);
@@ -1538,6 +1564,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     })();
   </script>
-  <script src="assets/v7/portfolio.js" defer></script>
+  <script src="assets/v8/portfolio.js" defer></script>
 </body>
 </html>
